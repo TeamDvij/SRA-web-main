@@ -2023,6 +2023,7 @@
     <Content Include="Content\images\Deepak Kapoor.jpg" />
     <Content Include="Content\images\downarrow.png" />
     <Content Include="Content\images\download-flat.png" />
+    <Content Include="Content\images\gallery-heritage-banner.png" />
     <Content Include="Content\images\Dr Sanjay Kolate.jpeg" />
     <Content Include="Content\images\Gallery\1_6U4A3302.JPG" />
     <Content Include="Content\images\Gallery\2_6U4A3295.JPG" />
@@ -2587,6 +2588,8 @@
     <Content Include="Views\CPAdmin\single_content.cshtml" />
     <Content Include="Views\CPAdmin\banners.cshtml" />
     <Content Include="Views\CPAdmin\banners_add.cshtml" />
+    <Content Include="Views\CPAdmin\footer_logos.cshtml" />
+    <Content Include="Views\CPAdmin\footer_logo_addedit.cshtml" />
     <Content Include="Views\CPAdmin\cp_faq.cshtml" />
     <Content Include="Views\CPAdmin\cp_faq_addedit.cshtml" />
     <Content Include="Views\CPAdmin\cp_gr.cshtml" />

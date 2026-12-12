@@ -932,6 +932,194 @@ namespace SRACMSApplication.Controllers
             return Json(model, JsonRequestBehavior.AllowGet);
         }
 
+        // Footer government logos
+        public ActionResult footer_logos()
+        {
+            if (Session["UserID"] == null)
+                return RedirectToAction("Login", "CPAdmin");
+
+            var model = db.mst_single_image_pdf
+                .Where(x => x.content_type == "Gov link")
+                .OrderBy(x => x.id)
+                .Select(x => new mst_single_image_pdfModel
+                {
+                    id = x.id,
+                    title1 = x.title,
+                    title_eng = x.title_eng,
+                    doc_name = x.doc_name,
+                    doc_location = x.doc_location,
+                    active_status = x.active_status
+                })
+                .ToList();
+
+            ViewBag.Message = TempData["FooterLogoMessage"];
+            return View(model);
+        }
+
+        [HttpGet]
+        public ActionResult footer_logo_addedit(long? id)
+        {
+            if (Session["UserID"] == null)
+                return RedirectToAction("Login", "CPAdmin");
+
+            var record = id.HasValue
+                ? db.mst_single_image_pdf.SingleOrDefault(x => x.id == id.Value && x.content_type == "Gov link")
+                : null;
+            if (id.HasValue && record == null)
+                return HttpNotFound();
+
+            var model = record == null
+                ? new mst_single_image_pdfModel { content_type = "Gov link", file_type = "i" }
+                : new mst_single_image_pdfModel
+                {
+                    id = record.id,
+                    content_type = record.content_type,
+                    file_type = record.file_type,
+                    title1 = record.title,
+                    title_eng = record.title_eng,
+                    doc_name = record.doc_name,
+                    doc_location = record.doc_location,
+                    active_status = record.active_status
+                };
+
+            ViewBag.Message = TempData["FooterLogoMessage"];
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult footer_logo_addedit(mst_single_image_pdfModel model, HttpPostedFileBase postedFile)
+        {
+            if (Session["UserID"] == null)
+                return RedirectToAction("Login", "CPAdmin");
+
+            mst_single_image_pdf record = model.id > 0
+                ? db.mst_single_image_pdf.SingleOrDefault(x => x.id == model.id && x.content_type == "Gov link")
+                : null;
+            if (model.id > 0 && record == null)
+                return HttpNotFound();
+
+            if (string.IsNullOrWhiteSpace(model.title1))
+                ModelState.AddModelError("title1", "Enter a logo name.");
+            if (record == null && (postedFile == null || postedFile.ContentLength == 0))
+                ModelState.AddModelError("postedFile", "Choose a logo image.");
+
+            string savedPath = null;
+            try
+            {
+                if (postedFile != null && postedFile.ContentLength > 0)
+                {
+                    if (postedFile.ContentLength > 5 * 1024 * 1024)
+                        ModelState.AddModelError("postedFile", "Logo images must be 5 MB or smaller.");
+
+                    string extension = Path.GetExtension(postedFile.FileName);
+                    if (!IsValidFooterLogoImage(postedFile, extension))
+                        ModelState.AddModelError("postedFile", "Upload a valid PNG, JPG, or JPEG image.");
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    ViewBag.ExistingImage = record == null || string.IsNullOrEmpty(record.doc_name)
+                        ? null
+                        : Url.Content(record.doc_location + record.doc_name);
+                    return View(model);
+                }
+
+                bool isNew = record == null;
+                if (isNew)
+                {
+                    record = new mst_single_image_pdf
+                    {
+                        content_type = "Gov link",
+                        file_type = "i",
+                        active_status = "A",
+                        created_by = Convert.ToInt32(Session["UserID"]),
+                        created_date = DateTime.Now
+                    };
+                    db.mst_single_image_pdf.Add(record);
+                }
+
+                record.title = model.title1.Trim();
+                record.title_eng = string.IsNullOrWhiteSpace(model.title_eng) ? null : model.title_eng.Trim();
+                record.updated_by = Convert.ToInt32(Session["UserID"]);
+                record.updated_date = DateTime.Now;
+                record.updated_count = (record.updated_count ?? 0) + 1;
+
+                if (postedFile != null && postedFile.ContentLength > 0)
+                {
+                    const string relativeDirectory = "~/Content/Images/GovLinks/";
+                    string uploadDirectory = Server.MapPath(relativeDirectory);
+                    Directory.CreateDirectory(uploadDirectory);
+                    string newName = Guid.NewGuid().ToString("N") + Path.GetExtension(postedFile.FileName).ToLowerInvariant();
+                    savedPath = Path.Combine(uploadDirectory, newName);
+                    postedFile.SaveAs(savedPath);
+                    record.doc_location = relativeDirectory;
+                    record.doc_name = newName;
+                }
+
+                db.SaveChanges();
+                TempData["FooterLogoMessage"] = "Logo saved successfully.";
+                return RedirectToAction("footer_logos");
+            }
+            catch (Exception ex)
+            {
+                if (!string.IsNullOrEmpty(savedPath) && System.IO.File.Exists(savedPath))
+                {
+                    try { System.IO.File.Delete(savedPath); }
+                    catch (Exception cleanupException)
+                    {
+                        System.Diagnostics.Trace.TraceError("Footer logo cleanup failed: {0}", cleanupException);
+                    }
+                }
+                System.Diagnostics.Trace.TraceError("Footer logo save failed: {0}", ex);
+                ModelState.AddModelError("", "The logo could not be saved. Please try again.");
+                ViewBag.ExistingImage = record == null || string.IsNullOrEmpty(record.doc_name)
+                    ? null
+                    : Url.Content(record.doc_location + record.doc_name);
+                return View(model);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult footer_logo_toggle(long id)
+        {
+            if (Session["UserID"] == null)
+                return RedirectToAction("Login", "CPAdmin");
+
+            var record = db.mst_single_image_pdf.SingleOrDefault(x => x.id == id && x.content_type == "Gov link");
+            if (record == null)
+                return HttpNotFound();
+
+            record.active_status = record.active_status == "A" ? "D" : "A";
+            record.updated_by = Convert.ToInt32(Session["UserID"]);
+            record.updated_date = DateTime.Now;
+            record.updated_count = (record.updated_count ?? 0) + 1;
+            db.SaveChanges();
+
+            TempData["FooterLogoMessage"] = record.active_status == "A" ? "Logo added to the footer." : "Logo removed from the footer.";
+            return RedirectToAction("footer_logos");
+        }
+
+        private static bool IsValidFooterLogoImage(HttpPostedFileBase file, string extension)
+        {
+            if (file == null || string.IsNullOrEmpty(extension) || file.InputStream == null || !file.InputStream.CanSeek)
+                return false;
+
+            byte[] header = new byte[8];
+            long originalPosition = file.InputStream.Position;
+            int bytesRead = file.InputStream.Read(header, 0, header.Length);
+            file.InputStream.Position = originalPosition;
+
+            bool isPng = extension.Equals(".png", StringComparison.OrdinalIgnoreCase) &&
+                bytesRead == 8 && header.SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
+            bool isJpeg = (extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase)) &&
+                bytesRead >= 3 && header[0] == 0xff && header[1] == 0xd8 && header[2] == 0xff;
+
+            return isPng || isJpeg;
+        }
+
         //Banner
 
         public ActionResult banners()
