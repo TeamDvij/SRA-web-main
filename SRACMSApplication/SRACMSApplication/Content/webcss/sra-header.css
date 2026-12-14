@@ -446,16 +446,11 @@
         order: 1;
     }
 
-    .header .navbar > ul > li.sra-nav-civil-service {
+    .header .navbar > ul > li.sra-nav-scheme {
         order: 2;
     }
 
-    .header .navbar > ul > li.sra-nav-about,
-    .header .navbar > ul > li.sra-nav-government-resolution {
-        display: none;
-    }
-
-    .header .navbar > ul > li:nth-child(2) {
+    .header .navbar > ul > li.sra-nav-about {
         order: 3;
     }
 
@@ -463,20 +458,28 @@
         order: 4;
     }
 
-    .header .navbar > ul > li.sra-nav-gallery {
+    .header .navbar > ul > li.sra-nav-civil-service {
         order: 5;
     }
 
-    .header .navbar > ul > li.sra-nav-contact {
+    .header .navbar > ul > li.sra-nav-government-resolution {
+        display: none;
+    }
+
+    .header .navbar > ul > li.sra-nav-gallery {
         order: 6;
     }
 
-    .header .navbar > ul > li.sra-nav-gras {
+    .header .navbar > ul > li.sra-nav-contact {
         order: 7;
     }
 
-    .header .navbar > ul > li.sra-nav-rts {
+    .header .navbar > ul > li.sra-nav-gras {
         order: 8;
+    }
+
+    .header .navbar > ul > li.sra-nav-rts {
+        order: 9;
     }
 
     .header .navbar > ul > li > a {
@@ -982,20 +985,24 @@
         order: 2;
     }
 
-    .header .navbar > ul > li.sra-nav-circulars {
+    .header .navbar > ul > li.sra-nav-about {
         order: 3;
     }
 
-    .header .navbar > ul > li.sra-nav-civil-service {
+    .header .navbar > ul > li.sra-nav-circulars {
         order: 4;
     }
 
-    .header .navbar > ul > li.sra-nav-gallery {
+    .header .navbar > ul > li.sra-nav-civil-service {
         order: 5;
     }
 
-    .header .navbar > ul > li.sra-nav-contact {
+    .header .navbar > ul > li.sra-nav-gallery {
         order: 6;
+    }
+
+    .header .navbar > ul > li.sra-nav-contact {
+        order: 7;
     }
 
     .header .navbar > ul > li:not(.sra-nav-gras):not(.sra-nav-rts) > a {

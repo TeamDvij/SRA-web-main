@@ -21,7 +21,7 @@
     <link href="~/Content/webcss/Photo.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Trio+Devnagari&display=swap" rel="stylesheet">
     <link href="~/Content/webcss/Navbar.css?v=2" rel="stylesheet" />
-    <link href="~/Content/webcss/sra-header.css?v=15" rel="stylesheet" />
+    <link href="~/Content/webcss/sra-header.css?v=16" rel="stylesheet" />
     <link href="~/Content/Web/css/sra-home-modern.css?v=21" rel="stylesheet" />
     <link href="~/Content/Web/css/sra-footer.css" rel="stylesheet" />
     <link href="~/Content/webcss/sra-page-design.css" rel="stylesheet" />
@@ -198,7 +198,7 @@
                     </div>
                     <ul id="nav-list">
                         @*<li><a class="link-3" href="@Url.Content("~/Mr")#targetSection"><i class="fa fa-home" style="color: #dc3545;"></i>@(Session["Lang"].ToString() == "mr" ? " मुख्यपृष्ठ" : " Home")</a></li>*@
-                        <li class="sra-nav-home"><a class="link-3" href="@Url.Content("~/Mr")"><i class="fa fa-home" aria-hidden="true"></i><span>@(Session["Lang"].ToString() == "mr" ? "मुख्यपृष्ठ" : "Home")</span></a></li>
+                        <li class="sra-nav-home"><a class="link-3" href="@Url.Content("~/Mr")" aria-label="@(Session["Lang"].ToString() == "mr" ? "मुख्यपृष्ठ" : "Home")"><i class="fa fa-home" aria-hidden="true"></i></a></li>
                         <li class="sra-nav-scheme">
                             <a href="@Url.Content("~/Mr/Yojana")#targetSection"><b>@(Session["Lang"].ToString() == "mr" ? "झोपडपट्टी योजना" : "Slum Schemes")</b></a>
                         </li>
@@ -705,7 +705,6 @@
     </div>
 
 </div>
-@RenderSection("Leadership", required: false)
     <!-- 🔼 गोल Top बटण -->
     <button onclick="topFunction()" id="topBtn" title="वर जा">↑</button>
     @*<div>
@@ -1092,6 +1091,7 @@
             </div>
         </div>
     </section>
+    @RenderSection("Leadership", required: false)
     <div id="videoLightbox" class="video-lightbox">
         <span class="close-btn fs-1" id="closeVideo">&times;</span>
         <video id="popupVideo" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false" autoplay></video>
