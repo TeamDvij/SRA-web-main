@@ -2213,6 +2213,100 @@
     border-color: #d8e5de;
 }
 
+/* Modern, restrained polish for the home-page updates and scheme dashboard. */
+.sra-news-dashboard-section {
+    gap: 20px;
+    padding: 18px 16px 22px;
+    background: linear-gradient(180deg, #f7fbf9 0%, #ffffff 100%);
+}
+
+.sra-news-dashboard-section > .news-card.col,
+.sra-news-dashboard-section > .col {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dcebe4;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 8px 24px rgba(0, 75, 63, .08);
+    animation: sra-dashboard-enter .55s cubic-bezier(.2, .7, .25, 1) both;
+    transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.sra-news-dashboard-section > .news-card.col:nth-child(2),
+.sra-news-dashboard-section > .col:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.sra-news-dashboard-section > .news-card.col:hover,
+.sra-news-dashboard-section > .col:hover {
+    transform: translateY(-3px);
+    border-color: #b7d7c9;
+    box-shadow: 0 14px 30px rgba(0, 75, 63, .13);
+}
+
+.sra-news-dashboard-section .news-header {
+    min-height: 76px;
+    padding: 14px 18px;
+    background: linear-gradient(100deg, #f4faf7, #ffffff 72%);
+}
+
+.sra-news-dashboard-section .news-header > .icon-wrapper {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.sra-news-dashboard-section > .news-card.col:hover .news-header > .icon-wrapper,
+.sra-news-dashboard-section > .col:hover .news-header > .icon-wrapper {
+    transform: scale(1.06) rotate(-3deg);
+    box-shadow: 0 4px 12px rgba(0, 96, 78, .12);
+}
+
+.sra-news-dashboard-section .live-badge {
+    border: 1px solid rgba(20, 128, 100, .12);
+    letter-spacing: .04em;
+}
+
+.sra-news-dashboard-section .v-ticker-container,
+.sra-news-dashboard-section .v-ticker-container1,
+.sra-news-dashboard-section .news-card-half {
+    border-radius: 12px;
+}
+
+.sra-news-dashboard-section .v-news-item,
+.sra-news-dashboard-section .v-news-item1 {
+    box-shadow: 0 2px 8px rgba(27, 67, 53, .05);
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.sra-news-dashboard-section .v-news-item:hover,
+.sra-news-dashboard-section .v-news-item1:hover {
+    transform: translateX(3px);
+    box-shadow: 0 5px 14px rgba(27, 67, 53, .1);
+}
+
+.sra-news-dashboard-section .fixed-ticker-table tr {
+    transition: background-color .2s ease;
+}
+
+.sra-news-dashboard-section .fixed-ticker-table tbody tr:hover {
+    background-color: #f2f8f5;
+}
+
+@keyframes sra-dashboard-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sra-news-dashboard-section > .news-card.col,
+    .sra-news-dashboard-section > .col,
+    .sra-news-dashboard-section .news-header > .icon-wrapper,
+    .sra-news-dashboard-section .v-news-item,
+    .sra-news-dashboard-section .v-news-item1 {
+        animation: none;
+        transition: none;
+    }
+}
+
 /* Homepage hero inspired by the tricolour SRA campaign artwork. */
 .sra-home-content .home-landing-hero {
     position: relative;
