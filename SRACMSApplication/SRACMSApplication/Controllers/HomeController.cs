@@ -33,6 +33,9 @@ namespace SRACMSApplication.Controllers
             if (Session["Lang"].ToString() == "mr") Session["titleLine1"] = obj.description; else Session["titleLine1"] = obj.description_eng;
             obj = db.mst_content_single.Where(x => x.content_type == "Title Line2" && x.active_status == "A").FirstOrDefault();
             if (Session["Lang"].ToString() == "mr") Session["titleLine2"] = obj.description; else Session["titleLine2"] = obj.description_eng;
+            obj = db.mst_content_single.Where(x => x.content_type == "Middle Line" && x.active_status == "A").FirstOrDefault();
+            if (obj != null)
+                Session["middleLine"] = Session["Lang"].ToString() == "mr" ? obj.description : obj.description_eng;
             obj = db.mst_content_single.Where(x => x.content_type == "Address1" && x.active_status == "A").FirstOrDefault();
             if (Session["Lang"].ToString() == "mr") Session["address1"] = obj.description; else Session["address1"] = obj.description_eng;
             obj = db.mst_content_single.Where(x => x.content_type == "Address2" && x.active_status == "A").FirstOrDefault();
