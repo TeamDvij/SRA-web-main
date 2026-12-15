@@ -2588,8 +2588,6 @@
     <Content Include="Views\CPAdmin\single_content.cshtml" />
     <Content Include="Views\CPAdmin\banners.cshtml" />
     <Content Include="Views\CPAdmin\banners_add.cshtml" />
-    <Content Include="Views\CPAdmin\footer_logos.cshtml" />
-    <Content Include="Views\CPAdmin\footer_logo_addedit.cshtml" />
     <Content Include="Views\CPAdmin\cp_faq.cshtml" />
     <Content Include="Views\CPAdmin\cp_faq_addedit.cshtml" />
     <Content Include="Views\CPAdmin\cp_gr.cshtml" />

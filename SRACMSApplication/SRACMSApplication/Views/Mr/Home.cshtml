@@ -34,20 +34,20 @@
         </div>
     </div>
 
-    <section class="home-utility-bar" aria-label="@(Session["Lang"].ToString() == "mr" ? "त्वरित सेवा" : "Quick services")">
+    <section class="home-utility-bar" aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0924\u094D\u0935\u0930\u093F\u0924 \u0938\u0947\u0935\u093E" : "Quick services")">
         <div class="home-document-search">
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
             <input id="homeSearchTerm"
                    type="search"
-                   placeholder="@(Session["Lang"].ToString() == "mr" ? "योजना, परिपत्रके किंवा शासन निर्णय शोधा..." : "Search schemes, circulars or government decisions...")"
-                   aria-label="@(Session["Lang"].ToString() == "mr" ? "दस्तऐवज शोधा" : "Search documents")">
-            <button id="homeSearchSubmit" type="button">@(Session["Lang"].ToString() == "mr" ? "शोधा" : "Search")</button>
+                   placeholder="@(Session["Lang"].ToString() == "mr" ? "\u092F\u094B\u091C\u0928\u093E, \u092A\u0930\u093F\u092A\u0924\u094D\u0930\u0915\u0947 \u0915\u093F\u0902\u0935\u093E \u0936\u093E\u0938\u0928 \u0928\u093F\u0930\u094D\u0923\u092F \u0936\u094B\u0927\u093E..." : "Search schemes, circulars or government decisions...")"
+                   aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0926\u0938\u094D\u0924\u0910\u0935\u091C \u0936\u094B\u0927\u093E" : "Search documents")">
+            <button id="homeSearchSubmit" type="button">@(Session["Lang"].ToString() == "mr" ? "\u0936\u094B\u0927\u093E" : "Search")</button>
         </div>
         <a class="home-action-card" href="@Url.Action("Yojana", "Mr")#targetSection">
             <span class="home-action-icon"><i class="fas fa-building" aria-hidden="true"></i></span>
             <span class="home-action-copy">
-                <strong>@(Session["Lang"].ToString() == "mr" ? "झोपुप्रा योजना" : "SRA schemes")</strong>
-                <small>@(Session["Lang"].ToString() == "mr" ? "योजना आणि सदनिकांची माहिती पाहा" : "Explore schemes and housing information")</small>
+                <strong>@(Session["Lang"].ToString() == "mr" ? "\u091D\u094B\u092A\u0941\u092A\u094D\u0930\u093E \u092F\u094B\u091C\u0928\u093E" : "SRA schemes")</strong>
+                <small>@(Session["Lang"].ToString() == "mr" ? "\u092F\u094B\u091C\u0928\u093E \u0906\u0923\u093F \u0938\u0926\u0928\u093F\u0915\u093E\u0902\u091A\u0940 \u092E\u093E\u0939\u093F\u0924\u0940 \u092A\u093E\u0939\u093E" : "Explore schemes and housing information")</small>
             </span>
             <i class="fas fa-arrow-right home-action-arrow" aria-hidden="true"></i>
         </a>
