@@ -159,11 +159,16 @@ body {
     justify-self: center;
 }
 
-.header-container .logo1 {
-    display: block;
-    width: 105px;
-    max-height: 100px;
-    object-fit: contain;
+.header-container .sra-brand-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 11px;
+    background: #004b3f;
+    color: #fff;
+    font-size: 19px;
+    line-height: 1;
 }
 
 .header-container .brand-name {
@@ -384,12 +389,12 @@ body {
     .header.sra-main-header {
         width: 100%;
         margin: 0;
-        padding: 10px 14px 10px 32px;
+        padding: 6px 24px 6px 32px;
         box-sizing: border-box;
     }
 
     .header-container {
-        grid-template-columns: 64px minmax(0, 1fr);
+        grid-template-columns: 36px minmax(0, 1fr);
         column-gap: 0;
     }
 
@@ -398,13 +403,10 @@ body {
     }
 
     .header-container .sra-brand-mark {
-        display: block;
-        width: 64px;
-        height: 64px;
-        max-height: 64px;
-        border-radius: 0;
-        background: transparent;
-        object-fit: contain;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        font-size: 14px;
     }
 
     .header-container .logo2 {
@@ -602,20 +604,20 @@ body {
     }
 
     .header.sra-main-header {
-        padding-top: 7px;
-        padding-bottom: 7px;
+        padding-top: 5px;
+        padding-bottom: 5px;
         box-shadow: none;
     }
 
     .header-container .brand-name h4 {
         color: #202b26 !important;
-        font-size: 16px !important;
+        font-size: 12px !important;
         font-weight: 700;
     }
 
     .header-container .brand-name h6 {
         color: #68756f !important;
-        font-size: 9px !important;
+        font-size: 8px !important;
     }
 
     .header .navbar > ul {
@@ -625,8 +627,9 @@ body {
     }
 
     .header .navbar > ul > li > a {
-        padding: 7px 5px;
-        font-size: clamp(9px, .75vw, 10px) !important;
+        padding: 5px 4px;
+        border-radius: 4px;
+        font-size: clamp(9px, .68vw, 10px) !important;
     }
 
     .header .navbar > ul > li.sra-nav-gras,
@@ -693,9 +696,10 @@ body {
         column-gap: 8px;
     }
 
-    .header-container .logo1 {
-        width: 68px;
-        max-height: 70px;
+    .header-container .sra-brand-mark {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
     }
 
     .header-container .logo2 {
@@ -787,7 +791,7 @@ body {
 .sra-home-ribbon {
     position: relative;
     z-index: 5;
-    height: 34px;
+    height: 40px;
     overflow: hidden;
     background: #ed1c24;
     color: #fff;
@@ -796,14 +800,14 @@ body {
 
 .sra-home-ribbon .marqueText {
     display: block;
-    height: 34px;
+    height: 40px;
     margin: 0;
-    padding: 5px 0;
+    padding: 6px 0;
     background: transparent;
     color: #fff;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 28px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -825,13 +829,13 @@ body {
 @media (max-width: 600px) {
     .sra-home-ribbon,
     .sra-home-ribbon .marqueText {
-        height: 32px;
+        height: 36px;
     }
 
     .sra-home-ribbon .marqueText {
         padding: 4px 0;
-        font-size: 13px;
-        line-height: 24px;
+        font-size: 15px;
+        line-height: 28px;
     }
 
     .topnav {
@@ -858,9 +862,10 @@ body {
         column-gap: 5px;
     }
 
-    .header-container .logo1 {
-        width: 64px;
-        max-height: 64px;
+    .header-container .sra-brand-mark {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
     }
 
     .header-container .logo2 {
@@ -955,6 +960,10 @@ body {
     }
 }
 
+.topnav > div.topnav-tools > a.topnav-home-link i {
+    font-size: 13px !important;
+}
+
 @media (min-width: 1360px) {
     .header-container .brand-name {
         display: grid;
@@ -1019,6 +1028,90 @@ body {
     }
 
     .header .navbar > ul > li:not(.sra-nav-gras):not(.sra-nav-rts) > a {
+        font-size: 10px !important;
+    }
+}
+
+/* Use the SRA mark as the brand icon and give the organization name more prominence. */
+.header-container .sra-brand-mark {
+    display: block !important;
+    width: 58px !important;
+    height: 58px !important;
+    max-width: 58px !important;
+    max-height: 58px !important;
+    margin: 4px 0;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+    color: inherit;
+    font-size: 0;
+}
+
+@media (min-width: 1139px) {
+    .header-container {
+        grid-template-columns: 66px minmax(0, 1fr) !important;
+    }
+
+    .header-container .brand-name h4 {
+        font-size: clamp(15px, 1.1vw, 17px) !important;
+    }
+
+    .header-container .brand-name h6 {
+        font-size: 11px !important;
+    }
+
+    .header .navbar > ul > li:not(.sra-nav-gras):not(.sra-nav-rts) > a {
         font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+}
+
+@media (max-width: 780px) {
+    .header-container .sra-brand-mark {
+        width: 50px !important;
+        height: 50px !important;
+        max-width: 50px !important;
+        max-height: 50px !important;
+        margin: 2px 0;
+    }
+}
+
+/* Give the SRA brand mark and organization name more presence. */
+.header-container .sra-brand-mark {
+    width: 68px !important;
+    height: 68px !important;
+    max-width: 68px !important;
+    max-height: 68px !important;
+    margin: 6px 0;
+}
+
+.header-container .brand-name h4 {
+    font-size: clamp(19px, 1.55vw, 22px) !important;
+}
+
+.header-container .brand-name h6 {
+    font-size: 12px !important;
+}
+
+@media (min-width: 1139px) {
+    .header-container {
+        grid-template-columns: 78px minmax(0, 1fr) !important;
+    }
+}
+
+@media (max-width: 780px) {
+    .header-container {
+        grid-template-columns: 76px minmax(0, 1fr) 42px !important;
+    }
+
+    .header-container .sra-brand-mark {
+        width: 60px !important;
+        height: 60px !important;
+        max-width: 60px !important;
+        max-height: 60px !important;
+    }
+
+    .header-container .brand-name h4 {
+        font-size: clamp(18px, 4.4vw, 21px) !important;
     }
 }

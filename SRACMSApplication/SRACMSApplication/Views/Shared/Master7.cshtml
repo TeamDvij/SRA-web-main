@@ -1,4 +1,4 @@
-
+﻿
 @{
     ViewBag.Title = "Home";
     //Layout = @Session["Layout"].ToString();
@@ -21,8 +21,8 @@
     <link href="~/Content/webcss/Photo.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Trio+Devnagari&display=swap" rel="stylesheet">
     <link href="~/Content/webcss/Navbar.css?v=2" rel="stylesheet" />
-    <link href="~/Content/webcss/sra-header.css?v=16" rel="stylesheet" />
-    <link href="~/Content/Web/css/sra-home-modern.css?v=21" rel="stylesheet" />
+    <link href="~/Content/webcss/sra-header.css?v=22" rel="stylesheet" />
+    <link href="~/Content/Web/css/sra-home-modern.css?v=22" rel="stylesheet" />
     <link href="~/Content/Web/css/sra-footer.css" rel="stylesheet" />
     <link href="~/Content/webcss/sra-page-design.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -91,10 +91,10 @@
             <span class="topnav-department">@(Session["Lang"].ToString() == "mr" ? "गृहनिर्माण विभाग, महाराष्ट्र शासन" : "Housing Department, Government of Maharashtra")</span>
             <button type="button" id="openSearch" class="sra-search-overlay-trigger" aria-hidden="true" tabindex="-1"></button>
             <a href="@Url.Content("~/Mr")"
+               aria-label="@(Session["Lang"].ToString() == "mr" ? "मुख्य पृष्ठ" : "Home")"
                title="@(Session["Lang"].ToString() == "mr" ? "मुख्य पृष्ठ" : "Home")"
                class="topnav-home-link">
                 <i class="fas fa-house" aria-hidden="true"></i>
-                <span>@(Session["Lang"].ToString() == "mr" ? "मुख्य पृष्ठ" : "Home")</span>
             </a>
             <button type="button"
                     id="accessibilityBtn"
@@ -177,7 +177,7 @@
     <div class="sra-header-bg"></div>
             <div class="header-container">
             <a href="@Url.Content("~/Mr")" aria-label="@(Session["Lang"].ToString() == "mr" ? "मुख्यपृष्ठ" : "Home")">
-                <img src="@Url.Content("~/Content/images/SRA-Logo.jpg")" alt="SRA Pune logo" class="logo1 sra-brand-mark">
+                <img class="sra-brand-mark" src="@Url.Content("~/Content/images/srapunelogo1.png")" alt="SRA Pune logo" />
             </a>
             <div class="mobile-action-row">
                 <div>
