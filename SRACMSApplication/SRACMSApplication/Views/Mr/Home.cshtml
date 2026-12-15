@@ -8,12 +8,11 @@
 <!-- Bootstrap JS (Required for Carousel) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-<div class="container-fluid-slide-minister"  id="targetSection">
+<div class="container-fluid-slide-minister home-landing-hero" id="targetSection">
     <!-- Carousel Section -->
-    <div class="row justify-content-center">
+    <div class="row justify-content-center home-carousel-row">
         <div class="col-12">
-            <div class="home-banner-stage">
-            <div id="carouselExample" class="carousel slide home-banner-carousel" data-bs-ride="carousel">
+            <div id="carouselExample" class="carousel slide carousel-fade home-banner-carousel" data-bs-ride="carousel">
                 <!-- Indicators -->
                 <div class="carousel-indicators">
                     @for (int i = 0; i < Model.banner_List.Count; i++)
@@ -25,7 +24,7 @@
                 <div class="carousel-inner">
                     @foreach (var item in Model.banner_List.Select((x, i) => new { Data = x, Index = i }))
                     {
-                        <div class="carousel-item @(item.Index == 0 ? "active" : "")" data-bs-interval="3000">
+                        <div class="carousel-item @(item.Index == 0 ? "active" : "")" data-bs-interval="5000">
                             <img class="d-block w-100 img-fluid" src="@Url.Content(item.Data.doc_location + item.Data.doc_name)" alt="Slide @item.Index">
                         </div>
                     }
@@ -39,87 +38,172 @@
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                 </button>
             </div>
-            <div class="home-banner-ministers-overlay" id="homeBannerMinistersOverlay" aria-label="@(Session["Lang"].ToString() == "mr" ? "माननीय मंत्रीमंडळ" : "Honourable Ministers")">
-                <div class="home-banner-ministers-panel">
-                    <div class="home-banner-minister-list">
-                        <div class="home-banner-minister-item">
-                            <div class="home-banner-minister-photo"><img src="@Url.Content(Model.minister1_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister1_Name : Model.minister1_Name_eng)"></div>
-                            <div class="home-banner-minister-details"><strong>@(Session["Lang"].ToString() == "mr" ? Model.minister1_Name : Model.minister1_Name_eng)</strong><span>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;") : Html.Raw("Hon. Chief Minister"))</span></div>
-                        </div>
-                        <div class="home-banner-minister-item">
-                            <div class="home-banner-minister-photo"><img src="@Url.Content(Model.minister2_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister2_Name : Model.minister2_Name_eng)"></div>
-                            <div class="home-banner-minister-details"><strong>@(Session["Lang"].ToString() == "mr" ? Model.minister2_Name : Model.minister2_Name_eng)</strong><span>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x909;&#x92A;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;&#x20;&#x924;&#x925;&#x93E;&#x20;&#x917;&#x943;&#x939;&#x928;&#x93F;&#x930;&#x94D;&#x92E;&#x93E;&#x923;&#x20;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;") : Html.Raw("Hon. Deputy Chief Minister and Housing Minister"))</span></div>
-                        </div>
-                        <div class="home-banner-minister-item">
-                            <div class="home-banner-minister-photo"><img src="@Url.Content(Model.minister3_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister3_Name : Model.minister3_Name_eng)"></div>
-                            <div class="home-banner-minister-details"><strong>@(Session["Lang"].ToString() == "mr" ? Model.minister3_Name : Model.minister3_Name_eng)</strong><span>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x909;&#x92A;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;") : Html.Raw("Hon. Deputy Chief Minister"))</span></div>
-                        </div>
-                        <div class="home-banner-minister-item">
-                            <div class="home-banner-minister-photo"><img src="@Url.Content(Model.minister4_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister4_Name : Model.minister4_Name_eng)"></div>
-                            <div class="home-banner-minister-details"><strong>@(Session["Lang"].ToString() == "mr" ? Model.minister4_Name : Model.minister4_Name_eng)</strong><span>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x930;&#x93E;&#x91C;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;&#x20;&#x917;&#x943;&#x939;&#x928;&#x93F;&#x930;&#x94D;&#x92E;&#x93E;&#x923;") : Html.Raw("Hon. Minister of State, Housing"))</span></div>
-                        </div>
-                        <div class="home-banner-minister-item">
-                            <div class="home-banner-minister-photo"><img src="@Url.Content(Model.ceoPhoto)" alt="@(Session["Lang"].ToString() == "mr" ? Model.ceoName : Model.ceoName_eng)"></div>
-                            <div class="home-banner-minister-details"><strong>@(Session["Lang"].ToString() == "mr" ? Model.ceoName : Model.ceoName_eng)</strong><span>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x20;&#x915;&#x93E;&#x930;&#x94D;&#x92F;&#x915;&#x93E;&#x930;&#x940;&#x20;&#x905;&#x927;&#x93F;&#x915;&#x93E;&#x930;&#x940;") : Html.Raw("Hon. Chief Executive Officer"))</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
         </div>
     </div>
 
-    <!-- Scroll section: repeat the minister portraits below the banner. -->
-    <div class="row justify-content-center">
-        <div class="col-12 px-0">
-            <div class="team teamback">
-                <div class="home-ministers">
-                    <div class="text-center home-minister-card">
-                        <div class="home-minister-photo"><img src="@Url.Content(Model.minister1_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister1_Name : Model.minister1_Name_eng)" class="minister-img img-fluid"></div>
-                        <div class="team-bottom"><h6>@(Session["Lang"].ToString() == "mr" ? Model.minister1_Name : Model.minister1_Name_eng)</h6><p>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;") : Html.Raw("Hon. Chief Minister"))</p></div>
-                    </div>
-                    <div class="text-center home-minister-card">
-                        <div class="home-minister-photo"><img src="@Url.Content(Model.minister2_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister2_Name : Model.minister2_Name_eng)" class="minister-img img-fluid"></div>
-                        <div class="team-bottom"><h6>@(Session["Lang"].ToString() == "mr" ? Model.minister2_Name : Model.minister2_Name_eng)</h6><p>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x909;&#x92A;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;&#x20;&#x924;&#x925;&#x93E;&#x20;&#x917;&#x943;&#x939;&#x928;&#x93F;&#x930;&#x94D;&#x92E;&#x93E;&#x923;&#x20;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;") : Html.Raw("Hon. Deputy Chief Minister and Housing Minister"))</p></div>
-                    </div>
-                    <div class="text-center home-minister-card">
-                        <div class="home-minister-photo"><img src="@Url.Content(Model.minister3_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister3_Name : Model.minister3_Name_eng)" class="minister-img img-fluid"></div>
-                        <div class="team-bottom"><h6>@(Session["Lang"].ToString() == "mr" ? Model.minister3_Name : Model.minister3_Name_eng)</h6><p>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x909;&#x92A;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;") : Html.Raw("Hon. Deputy Chief Minister"))</p></div>
-                    </div>
-                    <div class="text-center home-minister-card">
-                        <div class="home-minister-photo"><img src="@Url.Content(Model.minister4_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister4_Name : Model.minister4_Name_eng)" class="minister-img img-fluid"></div>
-                        <div class="team-bottom"><h6>@(Session["Lang"].ToString() == "mr" ? Model.minister4_Name : Model.minister4_Name_eng)</h6><p>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x930;&#x93E;&#x91C;&#x94D;&#x92F;&#x92E;&#x902;&#x924;&#x94D;&#x930;&#x940;&#x20;&#x917;&#x943;&#x939;&#x928;&#x93F;&#x930;&#x94D;&#x92E;&#x93E;&#x923;") : Html.Raw("Hon. Minister of State, Housing"))</p></div>
-                    </div>
-                    <div class="text-center home-minister-card">
-                        <div class="home-minister-photo"><img src="@Url.Content(Model.ceoPhoto)" alt="@(Session["Lang"].ToString() == "mr" ? Model.ceoName : Model.ceoName_eng)" class="minister-img img-fluid"></div>
-                        <div class="team-bottom"><h6>@(Session["Lang"].ToString() == "mr" ? Model.ceoName : Model.ceoName_eng)</h6><p>@(Session["Lang"].ToString() == "mr" ? Html.Raw("&#x92E;&#x93E;&#x2E;&#x20;&#x92E;&#x941;&#x916;&#x94D;&#x92F;&#x20;&#x915;&#x93E;&#x930;&#x94D;&#x92F;&#x915;&#x93E;&#x930;&#x940;&#x20;&#x905;&#x927;&#x93F;&#x915;&#x93E;&#x930;&#x940;") : Html.Raw("Hon. Chief Executive Officer"))</p></div>
-                    </div>
-                </div>
-            </div>
+    <section class="home-utility-bar" aria-label="@(Session["Lang"].ToString() == "mr" ? "त्वरित सेवा" : "Quick services")">
+        <div class="home-document-search">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="homeSearchTerm"
+                   type="search"
+                   placeholder="@(Session["Lang"].ToString() == "mr" ? "योजना, परिपत्रके किंवा शासन निर्णय शोधा..." : "Search schemes, circulars or government decisions...")"
+                   aria-label="@(Session["Lang"].ToString() == "mr" ? "दस्तऐवज शोधा" : "Search documents")">
+            <button id="homeSearchSubmit" type="button">@(Session["Lang"].ToString() == "mr" ? "शोधा" : "Search")</button>
         </div>
-    </div>
+        <a class="home-action-card" href="@Url.Action("Yojana", "Mr")#targetSection">
+            <span class="home-action-icon"><i class="fas fa-building" aria-hidden="true"></i></span>
+            <span class="home-action-copy">
+                <strong>@(Session["Lang"].ToString() == "mr" ? "झोपुप्रा योजना" : "SRA schemes")</strong>
+                <small>@(Session["Lang"].ToString() == "mr" ? "योजना आणि सदनिकांची माहिती पाहा" : "Explore schemes and housing information")</small>
+            </span>
+            <i class="fas fa-arrow-right home-action-arrow" aria-hidden="true"></i>
+        </a>
+    </section>
 
 </div>
+
+@section Leadership {
+    <section class="home-leadership-section" aria-label="@(Session["Lang"].ToString() == "mr" ? "मंत्रिमंडळ आणि प्राधिकरण नेतृत्व" : "Government and authority leadership")">
+        <div class="row justify-content-center home-leadership-row">
+            <div class="col-12">
+                <div class="team teamback home-leadership">
+                    <div class="d-flex flex-wrap justify-content-center home-ministers">
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister1_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister1_Name : Model.minister1_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister1_Name : @Model.minister1_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. मुख्यमंत्री" : "Hon. Chief Minister")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister2_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister2_Name : Model.minister2_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister2_Name : @Model.minister2_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. उपमुख्यमंत्री तथा गृहनिर्माण मंत्री" : "Hon. Deputy Chief Minister and Hon. Housing Minister")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister3_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister3_Name : Model.minister3_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister3_Name : @Model.minister3_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. उपमुख्यमंत्री" : "Hon. Deputy Chief Minister")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister4_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister4_Name : Model.minister4_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister4_Name : @Model.minister4_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. राज्यमंत्री गृहनिर्माण" : "Hon. Minister of State, Housing")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.ceoPhoto)" alt="@(Session["Lang"].ToString() == "mr" ? Model.ceoName : Model.ceoName_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.ceoName : @Model.ceoName_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. मुख्य कार्यकारी अधिकारी" : "Hon. Chief Executive Officer")
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<nav class="home-social-dock" aria-label="@(Session["Lang"].ToString() == "mr" ? "सामाजिक माध्यमे" : "Social media")">
+    <a href="https://www.facebook.com/slumrehabilitationauthoritypune/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+    <a href="https://www.instagram.com/srapune30june2005/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+    <a href="https://wa.me/919270765087?text=Hi" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    <a href="https://www.youtube.com/channel/UCX2S496zLTUs9kYJgOZsE8g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+</nav>
+
+<script>
+    (function () {
+        var homeSearchButton = document.getElementById("homeSearchSubmit");
+        var homeSearchTerm = document.getElementById("homeSearchTerm");
+        var searchTrigger = document.getElementById("openSearch");
+        var documentSearch = document.getElementById("docSearch");
+
+        if (!homeSearchButton || !homeSearchTerm || !searchTrigger || !documentSearch) {
+            console.error("The homepage document search controls are unavailable.");
+            return;
+        }
+
+        function openDocumentSearch() {
+            searchTrigger.click();
+            documentSearch.value = homeSearchTerm.value.trim();
+            documentSearch.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        var carouselElement = document.getElementById("carouselExample");
+        if (carouselElement && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            && window.bootstrap && window.bootstrap.Carousel) {
+            window.bootstrap.Carousel.getOrCreateInstance(carouselElement).pause();
+        }
+
+        homeSearchButton.addEventListener("click", openDocumentSearch);
+        homeSearchTerm.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                openDocumentSearch();
+            }
+        });
+    }());
+</script>
 
 <style>
     /* View-only sizing keeps every language and slide on the same visual frame. */
     .container-fluid-slide-minister,
+    .home-leadership-section,
     .container-fluid-slide-minister .team.teamback,
-    .container-fluid-slide-minister .home-ministers {
+    .home-leadership-section .team.teamback,
+    .container-fluid-slide-minister .home-ministers,
+    .home-leadership-section .home-ministers {
         width: 100%;
         max-width: 100%;
     }
 
-    #carouselExample.home-banner-carousel .carousel-item {
-        height: auto;
+    .home-leadership-section {
+        padding: 8px 0 16px;
+        background: #fff;
     }
 
-    #carouselExample.home-banner-carousel .carousel-item img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-width: 100%;
-        object-fit: initial;
+    .home-leadership-section .home-leadership-row {
+        margin: 0;
+    }
+
+    .home-leadership-section .home-leadership-row > .col-12 {
+        padding: 0;
     }
 
     .home-ministers {
@@ -140,8 +224,11 @@
         border-radius: 14px;
         background: #fff;
         box-shadow: 0 5px 16px rgba(23, 53, 83, .08);
+        transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .home-leadership-section.is-visible .home-minister-card {
         animation: minister-card-enter .65s ease both;
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
 
     .home-ministers .home-minister-card:nth-child(2) { animation-delay: .08s; }
@@ -149,9 +236,10 @@
     .home-ministers .home-minister-card:nth-child(4) { animation-delay: .24s; }
     .home-ministers .home-minister-card:nth-child(5) { animation-delay: .32s; }
 
-    .home-ministers .home-minister-card:hover {
+    .home-ministers .home-minister-card:hover,
+    .home-ministers .home-minister-card:focus-within {
         z-index: 1;
-        transform: translateY(-6px);
+        transform: translateY(-6px) scale(1.02);
         border-color: rgba(23, 104, 166, .28);
         box-shadow: 0 14px 28px rgba(23, 53, 83, .16);
     }
@@ -160,7 +248,8 @@
         transition: transform .35s ease;
     }
 
-    .home-minister-card:hover img.minister-img {
+    .home-minister-card:hover img.minister-img,
+    .home-minister-card:focus-within img.minister-img {
         transform: scale(1.04);
     }
 
@@ -173,6 +262,13 @@
         .home-ministers .home-minister-card {
             animation: none;
             transition: none;
+        }
+
+        .home-ministers .home-minister-card:hover,
+        .home-ministers .home-minister-card:focus-within,
+        .home-minister-card:hover img.minister-img,
+        .home-minister-card:focus-within img.minister-img {
+            transform: none;
         }
 
         .home-minister-card img.minister-img {
@@ -531,15 +627,26 @@
 </style>
 
 <script>
-    (function () {
-        var overlay = document.getElementById("homeBannerMinistersOverlay");
-        if (!overlay) return;
-        function updateMinisterOverlay() {
-            overlay.classList.toggle("is-scrolled", window.scrollY > 40);
+    document.addEventListener("DOMContentLoaded", function () {
+        var leadershipSection = document.querySelector(".home-leadership-section");
+        if (!leadershipSection) {
+            return;
         }
-        updateMinisterOverlay();
-        window.addEventListener("scroll", updateMinisterOverlay, { passive: true });
-    })();
+
+        if (!("IntersectionObserver" in window)) {
+            leadershipSection.classList.add("is-visible");
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                leadershipSection.classList.add("is-visible");
+                observer.disconnect();
+            }
+        }, { threshold: 0.2 });
+
+        observer.observe(leadershipSection);
+    });
 </script>
 
 

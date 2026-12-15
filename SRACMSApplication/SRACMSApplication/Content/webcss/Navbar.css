@@ -55,12 +55,12 @@ nav {
             color: white;
         }
 
-/* Match the SRA scheme navigation hover/focus state to the dark blue button. */
-nav ul li.sra-nav-scheme > a:hover,
-nav ul li.sra-nav-scheme > a:focus,
-nav ul li.sra-nav-scheme > a:focus-visible {
-    background: #004274 !important;
-    color: #fff !important;
+/* Keep the slum-scheme link neutral when hovered or focused. */
+nav ul li.sra-nav-scheme:not(.sra-nav-rts):not(.sra-nav-gras) > a:hover,
+nav ul li.sra-nav-scheme:not(.sra-nav-rts):not(.sra-nav-gras) > a:focus,
+nav ul li.sra-nav-scheme:not(.sra-nav-rts):not(.sra-nav-gras) > a:focus-visible {
+    background: transparent !important;
+    color: #202b3b !important;
     text-decoration: none;
     border-radius: 12px;
 }

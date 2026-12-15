@@ -1,0 +1,73 @@
+@model List<SRACMSApplication.Models.mst_single_image_pdfModel>
+@{
+    ViewBag.Title = "Footer Logos";
+    Layout = "~/Views/Shared/_MainView.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="h3 mb-1 text-gray-800">Footer Logos</h1>
+            <p class="mb-0 text-muted">Manage the government logos displayed above the website footer.</p>
+        </div>
+        <a class="btn btn-primary" href="@Url.Action("footer_logo_addedit", "CPAdmin")">Add Logo</a>
+    </div>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-success" role="status">@ViewBag.Message</div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th style="width:90px">Preview</th>
+                        <th>Logo name</th>
+                        <th>English name</th>
+                        <th style="width:110px">Status</th>
+                        <th style="width:190px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var logo in Model)
+                        {
+                            <tr>
+                                <td class="text-center align-middle">
+                                    @if (!string.IsNullOrWhiteSpace(logo.doc_name))
+                                    {
+                                        <img src="@Url.Content(logo.doc_location + logo.doc_name)" alt="@logo.title1" style="max-width:76px;max-height:54px;object-fit:contain" />
+                                    }
+                                </td>
+                                <td class="align-middle">@logo.title1</td>
+                                <td class="align-middle">@logo.title_eng</td>
+                                <td class="align-middle">
+                                    <span class="badge @(logo.active_status == "A" ? "badge-success" : "badge-secondary")">
+                                        @(logo.active_status == "A" ? "Visible" : "Hidden")
+                                    </span>
+                                </td>
+                                <td class="align-middle">
+                                    <a class="btn btn-sm btn-outline-primary" href="@Url.Action("footer_logo_addedit", "CPAdmin", new { id = logo.id })">Edit</a>
+                                    @using (Html.BeginForm("footer_logo_toggle", "CPAdmin", new { id = logo.id }, FormMethod.Post, new { @class = "d-inline" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button class="btn btn-sm @(logo.active_status == "A" ? "btn-outline-danger" : "btn-outline-success")" type="submit">
+                                            @(logo.active_status == "A" ? "Hide" : "Show")
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="5" class="text-center text-muted py-4">No footer logos have been added yet.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

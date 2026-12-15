@@ -18,9 +18,59 @@ namespace SRACMSApplication.Controllers
     public class MrController : Controller
     {
         private sra_website_cmsEntities db = new sra_website_cmsEntities();
+        private const string VisitorCountCacheKey = "SRA.VisitorCount";
+        private const string VisitorCountUnavailableCacheValue = "unavailable";
+        private static readonly object VisitorCountCacheLock = new object();
 
         ResourceManager rm;
         CultureInfo ci;
+
+        // The footer count is nonessential; bound its database wait and cache successful reads.
+        private long? GetVisitorCount()
+        {
+            lock (VisitorCountCacheLock)
+            {
+                object cachedValue = HttpRuntime.Cache[VisitorCountCacheKey];
+                if (cachedValue is long)
+                    return (long)cachedValue;
+
+                if (string.Equals(cachedValue as string, VisitorCountUnavailableCacheValue, StringComparison.Ordinal))
+                    return null;
+
+                int? previousCommandTimeout = db.Database.CommandTimeout;
+                db.Database.CommandTimeout = 5;
+
+                try
+                {
+                    long visitorCount = (db.VisitorLogs.Select(x => (long?)x.count).Sum() ?? 0L) + 1000L;
+                    HttpRuntime.Cache.Insert(
+                        VisitorCountCacheKey,
+                        visitorCount,
+                        null,
+                        DateTime.Now.AddMinutes(10),
+                        System.Web.Caching.Cache.NoSlidingExpiration);
+
+                    return visitorCount;
+                }
+                catch (System.Data.Entity.Core.EntityException exception)
+                {
+                    System.Diagnostics.Trace.TraceError("Unable to load visitor count: {0}", exception);
+                    HttpRuntime.Cache.Insert(
+                        VisitorCountCacheKey,
+                        VisitorCountUnavailableCacheValue,
+                        null,
+                        DateTime.Now.AddMinutes(1),
+                        System.Web.Caching.Cache.NoSlidingExpiration);
+
+                    return null;
+                }
+                finally
+                {
+                    db.Database.CommandTimeout = previousCommandTimeout;
+                }
+            }
+        }
+
         public void shared_method()
         {
             if (Session["Lang"] == null)
@@ -30,6 +80,10 @@ namespace SRACMSApplication.Controllers
                 Session["Layout"] = "~/Views/Shared/Master7.cshtml";
 
             Session["Controller"] = "Mr";
+            ViewBag.GovLinkLogos = db.mst_single_image_pdf
+                .Where(x => x.content_type == "Gov link" && x.active_status == "A" && x.doc_name != null && x.doc_name != "")
+                .OrderBy(x => x.id)
+                .ToList();
 
             mst_content_single obj = new mst_content_single();
             mst_single_image_pdf obj1 = new mst_single_image_pdf();
@@ -118,7 +172,9 @@ namespace SRACMSApplication.Controllers
 
 
             //Get Visitor Count
-            ViewBag.visitorCount = db.VisitorLogs.Select(x => (long?)x.count).DefaultIfEmpty(0).Sum().Value + 1000;
+            long? visitorCount = GetVisitorCount();
+            ViewBag.visitorCount = visitorCount;
+            ViewBag.visitorCountUnavailable = !visitorCount.HasValue;
 
             //default 5 PHOTO gallery
             //var lst = db.galaries.Where(x => x.photo_video == "P" && x.active_status == "A").OrderByDescending(x => x.id).Take(5).OrderBy(x=>x.id).ToList();
@@ -268,9 +324,6 @@ namespace SRACMSApplication.Controllers
             //}
             //db.SaveChanges();
 
-
-            //Get Visitor Count
-            ViewBag.visitorCount = db.VisitorLogs.Select(x => (long?)x.count).DefaultIfEmpty(0).Sum().Value + 1000;
 
             return View(model);
         }
