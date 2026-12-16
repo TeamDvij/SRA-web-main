@@ -175,6 +175,30 @@
 </script>
 
 <style>
+    /* Remove the minister card surfaces while retaining the existing photos and labels. */
+    .home-leadership-section .home-ministers > .home-minister-card,
+    .sra-home-content .home-leadership-section .home-ministers > .home-minister-card {
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .home-leadership-section .home-minister-photo,
+    .home-leadership-section .home-minister-card .ih-item {
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .home-leadership-section .home-minister-card img.minister-img {
+        border-radius: 0 !important;
+    }
+</style>
+
+<style>
     /* View-only sizing keeps every language and slide on the same visual frame. */
     .container-fluid-slide-minister,
     .home-leadership-section,

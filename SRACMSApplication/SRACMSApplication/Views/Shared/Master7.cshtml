@@ -1127,42 +1127,22 @@
         </div>
     </div>
 
-    @* Show the selected footer partners. Use their existing CMS image when present. *@
+    @* Footer partner logos use the supplied frontend assets; CMS data remains untouched. *@
     @{
         var footerLogoSpecs = new[]
         {
-            System.Tuple.Create("pmc.png", "Pune Municipal Corporation", "https://www.pmc.gov.in/en"),
-            System.Tuple.Create("logo-pcmc.png", "Pimpri Chinchwad Municipal Corporation", "https://www.pcmcindia.gov.in/"),
-            System.Tuple.Create("MHADA.jpg", "MHADA", "https://mhada.gov.in/en"),
-            System.Tuple.Create("mhGov.png", "Government of Maharashtra", "https://www.maharashtra.gov.in/"),
-            System.Tuple.Create("aaple-sarkar.png", "Aaple Sarkar", "https://aaplesarkar.mahaonline.gov.in/en")
+            System.Tuple.Create("~/Content/images/footer-partners/partner-06.png", "Government of Maharashtra", "https://www.maharashtra.gov.in/"),
+            System.Tuple.Create("~/Content/images/footer-partners/partner-03.png", "Pune Municipal Corporation", "https://www.pmc.gov.in/en"),
+            System.Tuple.Create("~/Content/images/aaple-sarkar.png", "Aaple Sarkar", "https://aaplesarkar.mahaonline.gov.in/en"),
+            System.Tuple.Create("~/Content/images/igr.png", "IGR Maharashtra", "https://igrmaharashtra.gov.in/"),
+            System.Tuple.Create("~/Content/images/footer-partners/partner-04.png", "Pimpri Chinchwad Municipal Corporation", "https://www.pcmcindia.gov.in/"),
+            System.Tuple.Create("~/Content/images/MHADA.jpg", "MHADA", "https://mhada.gov.in/en")
         };
-        var govLinkLogos = ViewBag.GovLinkLogos as System.Collections.Generic.IEnumerable<SRACMSApplication.mst_single_image_pdf>;
         var footerPartnerLogos = new System.Collections.Generic.List<System.Tuple<string, string, string>>();
 
         foreach (var logoSpec in footerLogoSpecs)
         {
-            SRACMSApplication.mst_single_image_pdf cmsLogo = null;
-            // The CMS row for pmc.png currently resolves to the horse mark; use the intended octagonal asset directly.
-            if (govLinkLogos != null && !string.Equals(logoSpec.Item1, "pmc.png", StringComparison.OrdinalIgnoreCase))
-            {
-                foreach (var candidate in govLinkLogos)
-                {
-                    if (string.Equals(candidate.doc_name, logoSpec.Item1, StringComparison.OrdinalIgnoreCase))
-                    {
-                        cmsLogo = candidate;
-                        break;
-                    }
-                }
-            }
-
-            var imageUrl = cmsLogo == null
-                ? Url.Content("~/Content/images/" + logoSpec.Item1)
-                : Url.Content(cmsLogo.doc_location + cmsLogo.doc_name);
-            var displayName = cmsLogo == null
-                ? logoSpec.Item2
-                : (Session["Lang"].ToString() == "mr" ? cmsLogo.title : cmsLogo.title_eng);
-            footerPartnerLogos.Add(System.Tuple.Create(imageUrl, displayName ?? logoSpec.Item2, logoSpec.Item3));
+            footerPartnerLogos.Add(System.Tuple.Create(Url.Content(logoSpec.Item1), logoSpec.Item2, logoSpec.Item3));
         }
     }
     @if (footerPartnerLogos.Count > 0)
@@ -1430,9 +1410,9 @@
     .sra-footer-partner-strip {
         width: 100%;
         overflow: hidden;
-        padding: 8px 0;
-        border-top: 1px solid #e5e8e6;
-        border-bottom: 1px solid #eef0ef;
+        padding: 2px 0 4px;
+        border-top: 2px solid #d5008f;
+        border-bottom: 4px solid #123b70;
         background: #fff;
         box-sizing: border-box;
     }
@@ -1450,27 +1430,30 @@
     .sra-footer-partner-logos {
         display: flex;
         flex: 0 0 auto;
+        width: 100vw;
+        box-sizing: border-box;
         align-items: center;
-        gap: clamp(24px, 2.5vw, 40px);
-        min-height: 140px;
-        padding: 0 clamp(20px, 3vw, 44px);
+        justify-content: space-around;
+        gap: 0;
+        min-height: 132px;
+        padding: 0 16px;
     }
 
     .sra-footer-partner-logos img {
         display: block;
-        flex: 0 0 auto;
-        width: clamp(140px, 12vw, 190px);
-        max-width: none;
-        height: 126px;
+        width: auto;
+        max-width: min(15vw, 180px);
+        height: 112px;
         object-fit: contain;
     }
 
     .sra-footer-partner-link {
         display: flex;
-        flex: 0 0 auto;
+        flex: 1 1 0;
+        min-width: 0;
         align-items: center;
         justify-content: center;
-        border-radius: 8px;
+        height: 126px;
         transition: opacity .2s ease, transform .2s ease;
     }
 
@@ -1491,14 +1474,17 @@
 
     @@media (max-width: 780px) {
         .sra-footer-partner-logos {
-            gap: 20px;
-            min-height: 120px;
-            padding: 0 18px;
+            min-height: 96px;
+            padding: 0 8px;
         }
 
         .sra-footer-partner-logos img {
-            width: clamp(110px, 24vw, 150px);
-            height: 108px;
+            max-width: 15vw;
+            height: 76px;
+        }
+
+        .sra-footer-partner-link {
+            height: 90px;
         }
     }
 
