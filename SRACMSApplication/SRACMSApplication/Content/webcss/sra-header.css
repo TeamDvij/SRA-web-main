@@ -1102,3 +1102,19 @@
         font-size: clamp(18px, 4.4vw, 21px) !important;
     }
 }
+
+/* Keep hover and keyboard focus styling consistent across primary nav links. */
+.header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a:hover,
+.header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a:focus-visible {
+    color: #005346 !important;
+    background: #e8f3ee !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 12px rgba(0, 83, 70, .12) !important;
+    transform: translateY(-2px);
+}
+
+.header .navbar > ul > li.sra-nav-scheme:not(.sra-nav-rts):not(.sra-nav-gras):hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
