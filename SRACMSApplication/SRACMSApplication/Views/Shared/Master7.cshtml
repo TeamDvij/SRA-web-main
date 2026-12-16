@@ -1127,18 +1127,56 @@
         </div>
     </div>
 
-    @* Government partner logos displayed above the footer *@
-    @if (ViewBag.GovLinkLogos != null && ViewBag.GovLinkLogos.Count > 0)
+    @* Show the selected footer partners. Use their existing CMS image when present. *@
+    @{
+        var footerLogoSpecs = new[]
+        {
+            System.Tuple.Create("pmc.png", "Pune Municipal Corporation", "https://www.pmc.gov.in/en"),
+            System.Tuple.Create("logo-pcmc.png", "Pimpri Chinchwad Municipal Corporation", "https://www.pcmcindia.gov.in/"),
+            System.Tuple.Create("MHADA.jpg", "MHADA", "https://mhada.gov.in/en"),
+            System.Tuple.Create("mhGov.png", "Government of Maharashtra", "https://www.maharashtra.gov.in/"),
+            System.Tuple.Create("aaple-sarkar.png", "Aaple Sarkar", "https://aaplesarkar.mahaonline.gov.in/en")
+        };
+        var govLinkLogos = ViewBag.GovLinkLogos as System.Collections.Generic.IEnumerable<SRACMSApplication.mst_single_image_pdf>;
+        var footerPartnerLogos = new System.Collections.Generic.List<System.Tuple<string, string, string>>();
+
+        foreach (var logoSpec in footerLogoSpecs)
+        {
+            SRACMSApplication.mst_single_image_pdf cmsLogo = null;
+            // The CMS row for pmc.png currently resolves to the horse mark; use the intended octagonal asset directly.
+            if (govLinkLogos != null && !string.Equals(logoSpec.Item1, "pmc.png", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (var candidate in govLinkLogos)
+                {
+                    if (string.Equals(candidate.doc_name, logoSpec.Item1, StringComparison.OrdinalIgnoreCase))
+                    {
+                        cmsLogo = candidate;
+                        break;
+                    }
+                }
+            }
+
+            var imageUrl = cmsLogo == null
+                ? Url.Content("~/Content/images/" + logoSpec.Item1)
+                : Url.Content(cmsLogo.doc_location + cmsLogo.doc_name);
+            var displayName = cmsLogo == null
+                ? logoSpec.Item2
+                : (Session["Lang"].ToString() == "mr" ? cmsLogo.title : cmsLogo.title_eng);
+            footerPartnerLogos.Add(System.Tuple.Create(imageUrl, displayName ?? logoSpec.Item2, logoSpec.Item3));
+        }
+    }
+    @if (footerPartnerLogos.Count > 0)
     {
         <div class="sra-footer-partner-strip" aria-label="शासकीय विभागांचे लोगो">
             <div class="sra-footer-partner-track">
                 @for (var logoGroup = 0; logoGroup < 2; logoGroup++)
                 {
                     <div class="sra-footer-partner-logos" aria-hidden="@(logoGroup == 1 ? "true" : "false")">
-                        @foreach (var logo in ViewBag.GovLinkLogos)
+                        @foreach (var logo in footerPartnerLogos)
                         {
-                            var logoTitle = Session["Lang"].ToString() == "mr" ? logo.title : logo.title_eng;
-                            <img src="@Url.Content(logo.doc_location + logo.doc_name)" alt="@(logoGroup == 0 ? logoTitle : string.Empty)" />
+                            <a class="sra-footer-partner-link" href="@logo.Item3" target="_blank" rel="noopener noreferrer" aria-label="@logo.Item2" tabindex="@(logoGroup == 1 ? "-1" : "0")">
+                                <img src="@logo.Item1" alt="@(logoGroup == 0 ? logo.Item2 : string.Empty)" />
+                            </a>
                         }
                     </div>
                 }
@@ -1425,6 +1463,26 @@
         max-width: none;
         height: 126px;
         object-fit: contain;
+    }
+
+    .sra-footer-partner-link {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .sra-footer-partner-link:hover,
+    .sra-footer-partner-link:focus-visible {
+        opacity: .82;
+        transform: translateY(-2px);
+    }
+
+    .sra-footer-partner-link:focus-visible {
+        outline: 2px solid #00604e;
+        outline-offset: 4px;
     }
 
     @@keyframes sra-footer-partner-scroll {
