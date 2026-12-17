@@ -267,7 +267,10 @@
 </li>
 
                         <li class="dropdown sra-nav-circulars">
-                            <a class="link-3" href="@Url.Content("~/Mr/Paripatrak")#targetSection">@(Session["Lang"].ToString() == "mr" ? "परिपत्रके व शासन निर्णय" : "Circulars & Government Resolutions")</a>
+                            <a class="link-3" href="@Url.Content("~/Mr/Paripatrak")#targetSection">
+                                @(Session["Lang"].ToString() == "mr" ? "परिपत्रके व शासन निर्णय" : "Circulars & Government Resolutions")
+                                <span>▼</span>
+                            </a>
                             <div class="dropdown-menu">
                                 <a href="@Url.Content("~/Mr/Paripatrak")#targetSection">@(Session["Lang"].ToString() == "mr" ? "झोपुप्रा परिपत्रके" : "SRA Circulars")</a>
                                 <a href="@Url.Content("~/Mr/ShasanNirnay")#targetSection">@(Session["Lang"].ToString() == "mr" ? "शासन निर्णय" : "Government Resolutions")</a>
