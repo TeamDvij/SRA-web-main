@@ -3529,3 +3529,69 @@
         min-height: 68px !important;
     }
 }
+
+/* Floating social rail styled after the supplied reference. */
+.sra-home-content .home-social-dock {
+    top: 40% !important;
+    right: 12px !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    padding: 10px 9px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, .96) !important;
+    box-shadow: 0 6px 18px rgba(28, 47, 39, .15) !important;
+    transform: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.sra-home-content .home-social-dock a {
+    display: grid !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    place-items: center !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    color: #fff !important;
+    font-size: 20px !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+.sra-home-content .home-social-dock a.facebook {
+    background: #4267b2 !important;
+}
+
+.sra-home-content .home-social-dock a.instagram {
+    background: linear-gradient(135deg, #7b35b5, #e1306c 55%, #ff9b45) !important;
+}
+
+.sra-home-content .home-social-dock a.whatsapp {
+    background: #20a86b !important;
+}
+
+.sra-home-content .home-social-dock a.youtube {
+    background: #f00000 !important;
+}
+
+.sra-home-content .home-social-dock a:hover,
+.sra-home-content .home-social-dock a:focus-visible {
+    transform: translateX(-2px) !important;
+    filter: brightness(.92);
+}
+
+@media (max-width: 700px) {
+    .sra-home-content .home-social-dock {
+        top: 40% !important;
+        right: 8px !important;
+        bottom: auto !important;
+        left: auto !important;
+        flex-direction: column !important;
+        transform: none !important;
+    }
+}
