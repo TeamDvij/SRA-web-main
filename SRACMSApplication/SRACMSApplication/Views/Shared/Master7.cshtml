@@ -22,7 +22,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Trio+Devnagari&display=swap" rel="stylesheet">
     <link href="~/Content/webcss/Navbar.css?v=2" rel="stylesheet" />
     <link href="~/Content/webcss/sra-header.css?v=23" rel="stylesheet" />
-    <link href="~/Content/Web/css/sra-home-modern.css?v=23" rel="stylesheet" />
+    <link href="~/Content/Web/css/sra-home-modern.css?v=24" rel="stylesheet" />
     <link href="~/Content/Web/css/sra-footer.css" rel="stylesheet" />
     <link href="~/Content/webcss/sra-page-design.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1719,35 +1719,44 @@
     }
 
     .sra-site-footer {
-        padding: 12px clamp(18px, 2.5vw, 36px) 8px;
-        background: #004b3f;
-        color: #d5d8d6;
+        padding: 14px clamp(22px, 3vw, 48px) 10px;
+        border-top: 0;
+        background: linear-gradient(108deg, #790b1b 0%, #31082f 32%, #07143f 62%, #104b50 83%, #176343 100%);
+        color: #f4f6f8;
     }
 
     .sra-footer-offices {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
-        gap: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        min-height: 0;
+        gap: clamp(24px, 5vw, 72px);
         margin: 0;
-        padding-bottom: 10px;
-        border-bottom: 1px solid rgba(255, 255, 255, .12);
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, .16);
     }
 
     .sra-footer-office {
         min-width: 0;
+        min-height: 0;
         width: auto;
         padding: 0;
-        text-align: left;
+        text-align: center;
     }
 
     .sra-footer-office + .sra-footer-office {
+        padding-left: 0;
         border-left: 0;
     }
 
     .sra-footer-office-list {
         margin: 0;
         padding: 0;
-        text-align: left;
+        text-align: center;
+    }
+
+    .sra-footer-office-list > li {
+        margin-bottom: 5px !important;
     }
 
     .sra-footer-office-list > li:first-child h5 {
@@ -1759,13 +1768,14 @@
         border-radius: 0;
         background: transparent;
         color: #f0f1f0;
-        font-size: 17px;
+        font-size: 18px;
+        letter-spacing: .01em;
     }
 
     .sra-footer-office-list li h6 {
         margin: 0 0 8px;
-        color: #bfc4c1;
-        font-size: 12px;
+        color: #d7e0eb;
+        font-size: 13px;
         font-weight: 400;
         line-height: 1.4;
         overflow-wrap: anywhere;
@@ -1782,30 +1792,31 @@
     }
 
     .sra-footer-meta {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        grid-template-rows: auto auto;
-        justify-content: initial !important;
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center !important;
         align-items: center;
-        gap: 2px 12px !important;
-        margin-top: 0;
-        padding: 7px 14px 0;
+        gap: 8px 10px !important;
+        margin-top: 4px;
+        padding: 5px 0 0;
         border: 0;
         border-radius: 0;
         background: transparent;
-        color: #aeb3b0;
-        font-size: 11px;
+        color: #d7e0eb;
+        font-size: 12px;
         line-height: 1.4;
     }
 
     .sra-footer-meta img {
         display: block;
-        grid-column: 3;
-        grid-row: 2;
-        justify-self: end;
         width: auto;
         max-width: 52px;
         max-height: 20px;
+    }
+
+    .sra-footer-meta > a:first-child {
+        display: inline-flex;
+        align-items: center;
     }
 
     .sra-footer-meta a {
@@ -1813,37 +1824,32 @@
     }
 
     .sra-footer-meta .copyright {
-        grid-column: 1;
-        grid-row: 1 / span 3;
-        align-self: start;
-        color: #aeb3b0;
+        text-align: center;
+        color: #d7e0eb;
     }
 
     .sra-footer-meta .label {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-        color: #c5cac7;
-        font-size: 9px;
+        color: #fff;
+        font-size: 11px;
     }
 
     .sra-footer-meta .count {
-        grid-column: 3;
-        grid-row: 1;
-        justify-self: end;
-        color: #c5cac7;
-        font-size: 9px;
+        padding: 5px 12px;
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 999px;
+        background: #18734c;
+        color: #fff !important;
+        font-size: 11px;
+        font-weight: 700;
     }
 
     .sra-footer-meta > span:nth-of-type(4) {
-        display: none;
+        display: inline;
     }
 
     .sra-footer-meta > a:last-child {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: end;
-        font-size: 9px;
+        color: #fff;
+        font-size: 11px;
     }
 
     @@media (max-width: 767.98px) {
@@ -1876,12 +1882,13 @@
         .sra-footer-office + .sra-footer-office {
             border-top: 1px solid rgba(255, 255, 255, .12);
             border-left: 0;
+            padding-left: 4px;
             padding-top: 10px;
         }
 
         .sra-footer-meta {
-            grid-template-columns: minmax(0, 1fr) auto auto;
-            text-align: left !important;
+            justify-content: center !important;
+            text-align: center !important;
         }
     }
 
