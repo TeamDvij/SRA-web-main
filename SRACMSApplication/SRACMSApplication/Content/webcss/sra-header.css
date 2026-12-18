@@ -1078,10 +1078,11 @@ body {
 
 /* Give the SRA brand mark and organization name more presence. */
 .header-container .sra-brand-mark {
-    width: 68px !important;
-    height: 68px !important;
-    max-width: 68px !important;
-    max-height: 68px !important;
+    width: 88px !important;
+    height: 88px !important;
+    max-width: 88px !important;
+    max-height: 88px !important;
+    object-fit: contain;
     margin: 6px 0;
 }
 
@@ -1095,20 +1096,20 @@ body {
 
 @media (min-width: 1139px) {
     .header-container {
-        grid-template-columns: 78px minmax(0, 1fr) !important;
+        grid-template-columns: 98px minmax(0, 1fr) !important;
     }
 }
 
 @media (max-width: 780px) {
     .header-container {
-        grid-template-columns: 76px minmax(0, 1fr) 42px !important;
+        grid-template-columns: 84px minmax(0, 1fr) 42px !important;
     }
 
     .header-container .sra-brand-mark {
-        width: 60px !important;
-        height: 60px !important;
-        max-width: 60px !important;
-        max-height: 60px !important;
+        width: 72px !important;
+        height: 72px !important;
+        max-width: 72px !important;
+        max-height: 72px !important;
     }
 
     .header-container .brand-name h4 {
