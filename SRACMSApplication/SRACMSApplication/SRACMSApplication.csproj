@@ -2126,6 +2126,7 @@
     <Content Include="Content\images\SatejPatil1.jpg" />
     <Content Include="Content\images\satej_patil.png" />
     <Content Include="Content\images\Satyamev-Logo.png" />
+    <Content Include="Content\images\navbar-state-emblem.png" />
     <Content Include="Content\images\shadow.jpg" />
     <Content Include="Content\images\shadowNew.png" />
     <Content Include="Content\images\Slide-1.jpg" />
@@ -2211,6 +2212,10 @@
     <Content Include="Content\Web\css\fontCss2.css" />
     <Content Include="Content\Web\css\MenuCss.css" />
     <Content Include="Content\Web\css\MyCss.css" />
+    <Content Include="Content\Web\css\sra-typography.css" />
+    <Content Include="Content\images\footer-apartment-skyline.png" />
+    <Content Include="Content\images\footer-pune-lakeside.jpeg" />
+    <Content Include="Content\images\footer-pune-heritage-skyline.png" />
     <Content Include="Content\webcss\newStyle.css" />
     <Content Include="Content\Web\css\style.css" />
     <Content Include="Content\Web\css\style1.css" />

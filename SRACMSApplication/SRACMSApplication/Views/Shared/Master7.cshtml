@@ -21,8 +21,8 @@
     <link href="~/Content/webcss/Photo.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Trio+Devnagari&display=swap" rel="stylesheet">
     <link href="~/Content/webcss/Navbar.css?v=2" rel="stylesheet" />
-    <link href="~/Content/webcss/sra-header.css?v=24" rel="stylesheet" />
-    <link href="~/Content/Web/css/sra-home-modern.css?v=25" rel="stylesheet" />
+    <link href="~/Content/webcss/sra-header.css?v=25" rel="stylesheet" />
+    <link href="~/Content/Web/css/sra-home-modern.css?v=27" rel="stylesheet" />
     <link href="~/Content/Web/css/sra-footer.css" rel="stylesheet" />
     <link href="~/Content/webcss/sra-page-design.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -192,8 +192,8 @@
                 </div>
             </div>
             <div class="brand-name">
-                <h4 class="fs-3" style="color: #155486; font-weight: bold;">@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे")</h4>
-                <h6 style="color: #004274;">(गृहनिर्माण विभाग, महाराष्ट्र शासन)</h6>
+                <h4 class="fs-3" style="color: #143e6b; font-weight: bold;">@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे")</h4>
+                <h6 style="color: #155486;">(गृहनिर्माण विभाग, महाराष्ट्र शासन)</h6>
                 <nav class="navbar" id="myTopnav" style="justify-content: center; height: 45px; font-size:medium">
                     <div class="menu-toggle" id="menu-toggle">
                         <span>&#9776;</span> <!-- Hamburger Icon -->
@@ -310,11 +310,12 @@
                             <a href="https://aaplesarkar.mahaonline.gov.in/en" target="_blank" rel="noopener noreferrer"><b>@(Session["Lang"].ToString() == "mr" ? "Online RTS सेवा" : "Online RTS Services")</b></a>
                         </li>
                         <li class="sra-nav-scheme sra-nav-gras"><a class="gras-button" href="https://gras.mahakosh.gov.in/echallan/" target="_blank" rel="noopener noreferrer" title="शासकीय जमा लेखांकन प्रणालीद्वारे चलन भरणा" aria-label="GRAS - शासकीय जमा लेखांकन प्रणालीद्वारे चलन भरणा"><b>Online GRAS</b></a></li>
+                        <li class="sra-nav-emblem"><img src="@Url.Content("~/Content/images/navbar-state-emblem.png?v=2")" alt="State emblem" /></li>
                     </ul>
                 </nav>
             </div>
 
-            <img src="~/Content/images/Satyamev-Logo.png" alt="Right Logo" class=" logo2">
+            <img src="@Url.Content("~/Content/images/navbar-state-emblem.png?v=2")" alt="State emblem" class="logo2 sra-state-emblem">
         </div>
     </header>
     </div>
@@ -1152,6 +1153,7 @@
     @if (footerPartnerLogos.Count > 0)
     {
         <div class="sra-footer-partner-strip" aria-label="शासकीय विभागांचे लोगो">
+            <button type="button" class="sra-logo-back" aria-label="Previous logos">&#8249;</button>
             <div class="sra-footer-partner-track">
                 @for (var logoGroup = 0; logoGroup < 2; logoGroup++)
                 {
@@ -1165,7 +1167,21 @@
                     </div>
                 }
             </div>
+            <button type="button" class="sra-logo-forward" aria-label="Next logos">&#8250;</button>
         </div>
+        <script>
+            (function () {
+                var strip = document.querySelector('.sra-footer-partner-strip');
+                if (!strip) return;
+                var logos = strip.querySelector('.sra-footer-partner-logos');
+                strip.querySelector('.sra-logo-forward').addEventListener('click', function () {
+                    logos.appendChild(logos.firstElementChild);
+                });
+                strip.querySelector('.sra-logo-back').addEventListener('click', function () {
+                    logos.insertBefore(logos.lastElementChild, logos.firstElementChild);
+                });
+            })();
+        </script>
     }
 
 
@@ -1307,57 +1323,39 @@
 
 
 
-<div class="sra-footer-skyline" aria-hidden="true">
-    <img src="@Url.Content("~/Content/images/footer-pune-heritage-skyline.png?v=1")" alt="" />
-</div>
+<div class="sra-footer-landscape" aria-hidden="true"><img src="@Url.Content("~/Content/images/footer-pune-lakeside.jpeg")" alt="" /></div>
 <footer class="footer sra-site-footer">
-    <div class="sra-footer-offices">
-        <div class="col-sm sra-footer-office">
-            <ul class="list-unstyled sra-footer-office-list" style="color:white;">
-                <li class="mb-2"><h5><b>@(Session["Lang"].ToString() == "mr" ? "मुख्य कार्यालयीन पत्ता" : "Main Office Address")</b></h5></li>
-                <li class="mb-2"><h6>@Session["address1"]</h6></li>
-                @*<li class="mb-2"><h6><b><i class="fas fa-phone"></i>@(Session["Lang"].ToString() == "mr" ? " दूरध्वनी क्र." : " Telephone No.") : @Session["officeContactNumber"]</b></h6></li>*@
-                <li class="mb-2"><h6><b><i class="fas fa-phone"></i>@(Session["Lang"].ToString() == "mr" ? " नवीन दूरध्वनी क्र." : " Telephone No.") : @Session["officeContactNumber"]</b></h6></li>
-                <li class="mb-2" style="color:black">.</li>
-            </ul>
-            @*<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3782.804059062149!2d73.8339615!3d18.5377546!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x18238bfc7c8c4a7f!2z4KSd4KWL4KSq4KSh4KSq4KSf4KWN4KSf4KWAIOCkquClgeCkqOCksOCljeCkteCkuOCkqCDgpKrgpY3gpLDgpL7gpKfgpL_gpJXgpLDgpKMsIOCkquClgeCko-Clhw!5e0!3m2!1sen!2sin!4v1636458963899!5m2!1sen!2sin"></iframe>*@
-            @*<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3782.804059062149!2d73.8339615!3d18.5377546!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x18238bfc7c8c4a7f!2z4KSd4KWL4KSq4KSh4KSq4KSf4KWN4KSf4KWAIOCkquClgeCkqOCksOCljeCkteCkuOCkqCDgpKrgpY3gpLDgpL7gpKfgpL_gpJXgpLDgpKMsIOCkquClgeCko-Clhw!5e0!3m2!1sen!2sin!4v1636458963899!5m2!1sen!2sin"
-                width="80%"
-                height="300"
-                style="border:0; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>*@
+    <div class="sra-footer-content">
+        <div class="sra-footer-identity">
+            <span class="sra-footer-accent"></span>
+            <h2>@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे व पिंपरी चिंचवड क्षेत्र, पुणे")</h2>
+            <p>@(Session["Lang"].ToString() == "mr" ? "गृहनिर्माण विभाग, महाराष्ट्र शासन" : "Housing Department, Government of Maharashtra")</p>
         </div>
-
-        <div class="col-sm sra-footer-office">
-            <ul class="list-unstyled sra-footer-office-list" style="color:white;">
-                <li class="mb-2">
-                    <h5>
-                        <b>@(Session["Lang"].ToString() == "mr" ? "शाखा कार्यालयीन पत्ता" : "Branch Office Address")</b>
-                    </h5>
-                </li>
-                <li class="mb-2"><h6>@Session["address2"]</h6></li>
-                <li class="mb-2"><h6><b><i class="fas fa-phone"></i>@(Session["Lang"].ToString() == "mr" ? " दूरध्वनी क्र." : " Telephone No.") : @Session["branchContactNumber"]</b></h6></li>
-                <li class="mb-2"><h6><b><i class="fas fa-envelope"></i>@(Session["Lang"].ToString() == "mr" ? " ईमेल" : " eMail") : @Session["eMail"]</b></h6></li>
-            </ul>
-            @*<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7565.64975205859!2d73.82456733494254!3d18.53681429921249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf8dc90b8ad3%3A0x8e2566aadc5d1336!2z4KSd4KWL4KSq4KSh4KSq4KSf4KWN4KSf4KWAIOCkquClgeCkqOCksOCljeCkteCkuOCkqCDgpKrgpY3gpLDgpL7gpKfgpL_gpJXgpLDgpKMsIOCkquClgeCko-ClhyDgpLUg4KSq4KS_4KSC4KSq4KSw4KWAIOCkmuCkv-CkguCkmuCkteCkoSDgpJXgpY3gpLfgpYfgpKTgpY3gpLAsIOCkquClgeCko-Clhw!5e0!3m2!1sen!2sin!4v1636504831794!5m2!1sen!2sin"></iframe>*@
-            @*<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7565.64975205859!2d73.82456733494254!3d18.53681429921249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf8dc90b8ad3%3A0x8e2566aadc5d1336!2z4KSd4KWL4KSq4KSh4KSq4KSf4KWN4KSf4KWAIOCkquClgeCkqOCksOCljeCkteCkuOCkqCDgpKrgpY3gpLDgpL7gpKfgpL_gpJXgpLDgpKMsIOCkquClgeCko-ClhyDgpLUg4KSq4KS_4KSC4KSq4KSw4KWAIOCkmuCkv-CkguCkmuCkteCkoSDgpJXgpY3gpLfgpYfgpKTgpY3gpLAsIOCkquClgeCko-Clhw!5e0!3m2!1sen!2sin!4v1636504831794!5m2!1sen!2sin"
-                width="80%"
-                height="300"
-                style="border:0; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>*@
-            @*<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3782.804059062149!2d73.8339615!3d18.5377546!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x18238bfc7c8c4a7f!2z4KSd4KWL4KSq4KSh4KSq4KSf4KWN4KSf4KWAIOCkquClgeCkqOCksOCljeCkteCkuOCkqCDgpKrgpY3gpLDgpL7gpKfgpL_gpJXgpLDgpKMsIOCkquClgeCko-Clhw!5e0!3m2!1sen!2sin!4v1636458963899!5m2!1sen!2sin"
-                width="80%"
-                height="300"
-                style="border:0; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>*@
+        <div class="sra-footer-contact-cards">
+            <div class="sra-footer-contact-card">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <div><h3>@(Session["Lang"].ToString() == "mr" ? "कार्यालयाचा पत्ता" : "Office address")</h3>
+                    <p>@Session["address1"]</p>
+                </div>
+            </div>
+            <div class="sra-footer-contact-card">
+                <i class="fas fa-building" aria-hidden="true"></i>
+                <div><h3>@(Session["Lang"].ToString() == "mr" ? "शाखा कार्यालय" : "Branch office")</h3>
+                    <p>@Session["address2"]</p>
+                </div>
+            </div>
+            <div class="sra-footer-contact-card">
+                <i class="fas fa-phone" aria-hidden="true"></i>
+                <div><h3>@(Session["Lang"].ToString() == "mr" ? "संपर्क क्रमांक" : "Contact numbers")</h3>
+                    <p>@Session["officeContactNumber"]</p>
+                    <p>@(Session["Lang"].ToString() == "mr" ? "शाखा" : "Branch") : @Session["branchContactNumber"]</p>
+                </div>
+            </div>
         </div>
-
+        <div class="sra-footer-quick">
+            <h3>@(Session["Lang"].ToString() == "mr" ? "ईमेल आयडी" : "Email address")</h3>
+            <a class="sra-footer-email" href="mailto:@Session["eMail"]"><i class="fas fa-envelope" aria-hidden="true"></i> <span>@Session["eMail"]</span></a>
+        </div>
     </div>
     <div class="visitor-counter sra-footer-meta d-flex flex-wrap align-items-center justify-content-center text-center gap-2">
 
@@ -1412,7 +1410,24 @@
         </div>*@
 </footer>
 
-<style>
+    <style>
+    .header .header-container > a { justify-self: start !important; }
+    .header .navbar > ul > li.sra-nav-emblem { order: 99; position: static !important; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0; }
+    .header .navbar > ul > li.sra-nav-emblem img { display: block; width: 88px; height: 88px; object-fit: contain; }
+    @@media (min-width: 781px) {
+        .header-container { grid-template-columns: 98px minmax(0, 1fr) !important; }
+        .header-container > img.sra-state-emblem { display: none !important; }
+        .header .navbar { height: auto !important; }
+        .header .navbar > ul { align-items: center !important; }
+    }
+    @@media (min-width: 781px) and (max-width: 1138px) {
+        .header .navbar > ul > li.sra-nav-emblem img { width: 50px; height: 50px; }
+        .header-container .sra-brand-mark { width: 50px !important; height: 50px !important; }
+    }
+    @@media (max-width: 780px) {
+        .header-container { grid-template-columns: 84px minmax(0, 1fr) 72px !important; }
+        .header-container > img.sra-state-emblem { width: 72px !important; height: 72px !important; max-height: 72px; object-fit: contain; align-self: center; }
+    }
     .sra-footer-partner-strip {
         width: 100%;
         overflow: hidden;
@@ -2571,6 +2586,179 @@
         .sra-gallery-arrow { transition: none; }
     }
 
+    /* Footer presentation */
+    .home-leadership-section .home-ministers {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px clamp(12px, 2vw, 32px) !important;
+    }
+    .home-leadership-section .home-ministers > .home-minister-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 10px;
+        min-width: 0;
+        min-height: 112px;
+        padding: 12px !important;
+        border: 1px solid #d4e5f6 !important;
+        border-radius: 16px !important;
+        background: linear-gradient(135deg, #fff, #e6f0fc) !important;
+        box-shadow: 0 4px 12px rgba(22, 80, 135, .12) !important;
+        text-align: left !important;
+    }
+    .home-leadership-section .home-minister-card .ih-item { width: auto !important; flex: 0 0 auto; }
+    .home-leadership-section .home-minister-card .home-minister-photo { width: 96px !important; height: 96px !important; border-radius: 50% !important; background: #dbeafb !important; }
+    .home-leadership-section .home-minister-card img.minister-img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center top; }
+    .home-leadership-section .home-minister-card .team-bottom { width: auto !important; margin: 0 !important; }
+    .home-leadership-section .home-minister-card .team-bottom h6 { min-height: 0 !important; justify-content: flex-start !important; color: #12365f; font-size: 13px !important; line-height: 1.3 !important; }
+    .home-leadership-section .home-minister-card .team-bottom p { display: block !important; margin: 3px 0 0; color: #155486 !important; font-size: 13px !important; }
+    .home-leadership-section .home-ministers > .home-minister-card:nth-child(3) {
+        background: linear-gradient(135deg, #fff, #fbe8ee) !important;
+        border-color: #efc8d7 !important;
+    }
+    @@media (max-width: 1050px) {
+        .home-leadership-section .home-ministers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @@media (max-width: 480px) {
+        .home-leadership-section .home-ministers { grid-template-columns: 1fr; }
+    }
+    .sra-footer-partner-strip {
+        display: flex;
+        align-items: center;
+        width: calc(100% - 96px);
+        box-sizing: border-box;
+        gap: 10px;
+        margin: 12px auto 0;
+        padding: 10px 18px;
+        border: 1px solid #d5e5f4;
+        border-radius: 34px;
+        background: #f8fbfe;
+        box-shadow: 0 3px 12px rgba(22, 80, 135, .08);
+    }
+    .sra-footer-partner-strip .sra-footer-partner-track {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        animation: none;
+    }
+    .sra-footer-partner-strip .sra-footer-partner-logos {
+        width: 100%;
+        min-height: 116px;
+        padding: 0;
+    }
+    .sra-footer-partner-strip .sra-footer-partner-logos[aria-hidden="true"] { display: none; }
+    .sra-footer-partner-strip .sra-footer-partner-link {
+        height: 106px;
+        padding: 5px 14px;
+        border-right: 1px solid #c9dbed;
+    }
+    .sra-footer-partner-strip .sra-footer-partner-link:last-child { border-right: 0; }
+    .sra-footer-partner-strip .sra-footer-partner-link img { height: 96px; max-width: min(100%, 160px); object-fit: contain; object-position: center; }
+    .sra-logo-back, .sra-logo-forward {
+        display: grid;
+        place-items: center;
+        flex: 0 0 36px;
+        height: 36px;
+        border: 1px solid #c9dff2;
+        border-radius: 50%;
+        background: white;
+        color: #12457a;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+    .sra-logo-back:focus-visible, .sra-logo-forward:focus-visible { outline: 2px solid #155486; }
+    @@media (max-width: 600px) {
+        .sra-footer-partner-strip { width: calc(100% - 32px); }
+        .sra-footer-partner-strip .sra-footer-partner-logos { flex-wrap: wrap; }
+        .sra-footer-partner-strip .sra-footer-partner-link { flex: 0 0 33.333%; height: 64px; }
+        .sra-footer-partner-strip .sra-footer-partner-link img { height: 58px; }
+    }
+    .sra-footer-landscape {
+        height: clamp(100px, 11vw, 165px);
+        overflow: hidden;
+        background: #dbeeff;
+        margin-bottom: -34px;
+    }
+    .sra-footer-landscape img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 76%;
+    }
+    .sra-site-footer {
+        --footer-blue: linear-gradient(110deg, #073768, #075394 58%, #08447b);
+        padding: 18px 0 0;
+    }
+    .sra-site-footer::before { height: 58px; }
+    .sra-site-footer::after { height: 58px; background: #2589e4; }
+    .sra-footer-content {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) minmax(0, 2.6fr) minmax(150px, .8fr);
+        align-items: center;
+        gap: clamp(12px, 1.4vw, 22px);
+        padding: 6px clamp(18px, 2vw, 30px) 12px;
+    }
+    .sra-footer-identity, .sra-footer-quick { min-width: 0; }
+    .sra-footer-identity { padding-right: 16px; border-right: 1px solid rgba(255,255,255,.35); }
+    .sra-footer-accent { display: block; width: 56px; height: 5px; border-radius: 6px; background: #ffd33d; margin-bottom: 10px; }
+    .sra-footer-identity h2 { max-width: 390px; margin: 0 0 6px; color: #fff; font-size: clamp(24px, 2vw, 32px); font-weight: 700; line-height: 1.15; }
+    .sra-footer-identity p { color: #ffdb4e; margin: 0; font-size: clamp(18px, 1.5vw, 25px); }
+    .sra-footer-contact-cards { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 9px; }
+    .sra-footer-contact-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        min-width: 0;
+        padding: 5px 7px;
+        border: 1px solid rgba(255,255,255,.55);
+        border-radius: 15px;
+        background: linear-gradient(135deg, #e4f2ff, #b8d5f0);
+        color: #12365f;
+        box-shadow: 0 4px 14px rgba(0,28,68,.2);
+    }
+    .sra-footer-contact-card > i {
+        display: grid;
+        place-items: center;
+        flex: 0 0 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #1575bf;
+        color: white;
+    }
+    .sra-footer-contact-card h3 { margin: 0 0 3px; font-size: 14px; font-weight: 700; color: #12365f; }
+    .sra-footer-contact-card p { margin: 0 0 2px; font-size: 11px; line-height: 1.22; overflow-wrap: anywhere; }
+    .sra-footer-quick { border-left: 1px solid rgba(255,255,255,.35); padding-left: 16px; }
+    .sra-footer-quick h3 { color: white; margin: 0 0 8px; font-size: 20px; }
+    .sra-footer-quick-link { display: inline-block; padding: 5px 15px; background: #ffd33d; color: #12365f; border-radius: 20px; font-weight: 700; text-decoration: none; }
+    .sra-footer-email { display: flex; align-items: flex-start; gap: 7px; margin-top: 12px; color: #fff; overflow-wrap: anywhere; font-size: 13px; text-decoration: none; }
+    .sra-footer-email:hover { color: #ffdb4e; }
+    .sra-footer-social { display: none; }
+    .sra-footer-social a { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: white; background: #176da6; }
+    .sra-footer-social a:first-child { background: #e72127; }
+    .sra-footer-social a:last-child { background: #c52d78; }
+    .sra-site-footer .sra-footer-meta {
+        margin: 0;
+        padding: 8px clamp(18px, 2vw, 30px);
+        border: 0;
+        border-radius: 0;
+        border-top: 1px solid rgba(255,255,255,.2);
+        background: #082e5c;
+        color: white;
+    }
+    .sra-footer-meta a, .sra-footer-meta .copyright { color: #fff; }
+    @@media (max-width: 1050px) {
+        .sra-footer-content { grid-template-columns: 1fr 2fr; }
+        .sra-footer-quick { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+    }
+    @@media (max-width: 700px) {
+        .sra-footer-content { grid-template-columns: 1fr; }
+        .sra-footer-identity { border-right: 0; }
+        .sra-footer-contact-cards { grid-template-columns: 1fr; }
+        .sra-footer-quick { grid-column: auto; }
+    }
 </style>
 
 

@@ -1259,3 +1259,17 @@ body {
 .header .navbar > ul > li.sra-nav-rts > a b {
     color: #fff !important;
 }
+
+@media (min-width: 781px) {
+    .header-container {
+        grid-template-columns: 98px minmax(0, 1fr) 64px !important;
+    }
+    .header-container > img.logo2 {
+        display: block !important;
+        grid-column: 3;
+        grid-row: 1;
+        width: 60px;
+        max-height: 72px;
+        object-fit: contain;
+    }
+}
