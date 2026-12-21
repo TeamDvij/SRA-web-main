@@ -3719,6 +3719,13 @@
 
 .sra-left-buttons-below .sra-feature-links .sra-feature-title {
     color: var(--card-accent) !important;
+    font-size: 18px !important;
+}
+
+@media (max-width: 600px) {
+    .sra-left-buttons-below .sra-feature-links .sra-feature-title {
+        font-size: 16px !important;
+    }
 }
 
 .sra-left-buttons-below .sra-feature-links .sra-feature-card:nth-child(2) { animation-delay: .04s !important; }

@@ -1238,3 +1238,24 @@ body {
     box-shadow: none !important;
     transform: none !important;
 }
+
+/* Blue navbar accents */
+.header .navbar .sra-nav-home > a,
+.header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a:hover,
+.header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a:focus-visible {
+    color: #155486 !important;
+}
+.header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a:hover,
+.header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a:focus-visible {
+    background: #e7f1fa !important;
+    box-shadow: 0 4px 12px rgba(21, 84, 134, .12) !important;
+}
+.header .navbar > ul > li.sra-nav-scheme.sra-nav-rts,
+.header .navbar > ul > li.sra-nav-scheme.sra-nav-rts > a {
+    background: #155486 !important;
+    border-color: #155486 !important;
+    color: #fff !important;
+}
+.header .navbar > ul > li.sra-nav-rts > a b {
+    color: #fff !important;
+}

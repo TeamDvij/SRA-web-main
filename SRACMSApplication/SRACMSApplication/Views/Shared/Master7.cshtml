@@ -33,6 +33,7 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.min.css" />
 
 
+    <link href="@Url.Content("~/Content/Web/css/sra-typography.css?v=2")" rel="stylesheet" />
 </head>
 <body>
 
@@ -191,7 +192,7 @@
                 </div>
             </div>
             <div class="brand-name">
-                <h4 class="fs-3" style="color: #dc3545; font-weight: bold;">@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे")</h4>
+                <h4 class="fs-3" style="color: #155486; font-weight: bold;">@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे")</h4>
                 <h6 style="color: #004274;">(गृहनिर्माण विभाग, महाराष्ट्र शासन)</h6>
                 <nav class="navbar" id="myTopnav" style="justify-content: center; height: 45px; font-size:medium">
                     <div class="menu-toggle" id="menu-toggle">
@@ -1306,8 +1307,11 @@
 
 
 
+<div class="sra-footer-skyline" aria-hidden="true">
+    <img src="@Url.Content("~/Content/images/footer-pune-heritage-skyline.png?v=1")" alt="" />
+</div>
 <footer class="footer sra-site-footer">
-    <div class="row sra-footer-offices">
+    <div class="sra-footer-offices">
         <div class="col-sm sra-footer-office">
             <ul class="list-unstyled sra-footer-office-list" style="color:white;">
                 <li class="mb-2"><h5><b>@(Session["Lang"].ToString() == "mr" ? "मुख्य कार्यालयीन पत्ता" : "Main Office Address")</b></h5></li>
@@ -1718,21 +1722,72 @@
         .sra-footer-links-heading { margin-bottom: 36px; }
     }
 
+    .sra-footer-skyline {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        overflow: hidden;
+        margin-bottom: clamp(-48px, -3.2vw, -28px);
+        padding: 0;
+        background: #f8fafc;
+    }
+
+    .sra-footer-skyline img {
+        display: block;
+        width: 100%;
+        height: clamp(90px, 13vw, 190px);
+        object-fit: cover;
+        object-position: center 40%;
+        filter: blur(0.5px);
+    }
+
     .sra-site-footer {
+        --footer-blue: linear-gradient(110deg, #143e6b 0%, #155486 52%, #176da6 100%);
+        position: relative;
+        z-index: 1;
+        margin-top: 0;
         padding: 14px clamp(22px, 3vw, 48px) 10px;
         border-top: 0;
-        background: linear-gradient(108deg, #790b1b 0%, #31082f 32%, #07143f 62%, #104b50 83%, #176343 100%);
+        background: var(--footer-blue);
         color: #f4f6f8;
+    }
+
+    .sra-site-footer::before,
+    .sra-site-footer::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(100% - 1px);
+        height: 49px;
+        pointer-events: none;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+    }
+
+    .sra-site-footer::before {
+        background: var(--footer-blue);
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C220 60 430 58 650 32 S1010 0 1200 20 L1200 60 L0 60Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C220 60 430 58 650 32 S1010 0 1200 20 L1200 60 L0 60Z'/%3E%3C/svg%3E");
+    }
+
+    .sra-site-footer::after {
+        background: rgba(121, 193, 240, .45);
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C220 60 430 58 650 32 S1010 0 1200 20 L1200 27 C1010 7 870 15 650 39 S220 67 0 15Z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C220 60 430 58 650 32 S1010 0 1200 20 L1200 27 C1010 7 870 15 650 39 S220 67 0 15Z'/%3E%3C/svg%3E");
     }
 
     .sra-footer-offices {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
         align-items: start;
         min-height: 0;
-        gap: clamp(24px, 5vw, 72px);
+        column-gap: clamp(24px, 5vw, 72px);
+        row-gap: 8px;
         margin: 0;
-        padding-bottom: 6px;
+        padding-bottom: 3px;
         border-bottom: 1px solid rgba(255, 255, 255, .16);
     }
 
@@ -1741,18 +1796,18 @@
         min-height: 0;
         width: auto;
         padding: 0;
-        text-align: center;
+        text-align: left;
     }
 
     .sra-footer-office + .sra-footer-office {
-        padding-left: 0;
-        border-left: 0;
+        padding-left: 24px;
+        border-left: 1px solid rgba(255, 255, 255, .25);
     }
 
     .sra-footer-office-list {
         margin: 0;
         padding: 0;
-        text-align: center;
+        text-align: left;
     }
 
     .sra-footer-office-list > li {
@@ -1760,13 +1815,13 @@
     }
 
     .sra-footer-office-list > li:first-child h5 {
-        display: block;
+        display: inline-block;
         min-height: 0;
         margin: 0 0 8px;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
+        padding: 5px 14px;
+        border: 1px solid rgba(255, 255, 255, .24);
+        border-radius: 999px;
+        background: #245d9c;
         color: #f0f1f0;
         font-size: 18px;
         letter-spacing: .01em;
@@ -1794,14 +1849,14 @@
     .sra-footer-meta {
         display: flex !important;
         flex-wrap: wrap;
-        justify-content: center !important;
+        justify-content: flex-start !important;
         align-items: center;
         gap: 8px 10px !important;
-        margin-top: 4px;
-        padding: 5px 0 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
+        margin-top: 5px;
+        padding: 8px 12px;
+        border: 1px solid rgba(110, 190, 244, .35);
+        border-radius: 8px;
+        background: rgba(5, 38, 78, .22);
         color: #d7e0eb;
         font-size: 12px;
         line-height: 1.4;
@@ -1837,7 +1892,7 @@
         padding: 5px 12px;
         border: 1px solid rgba(255, 255, 255, .3);
         border-radius: 999px;
-        background: #18734c;
+        background: #245d9c;
         color: #fff !important;
         font-size: 11px;
         font-weight: 700;
@@ -1887,8 +1942,8 @@
         }
 
         .sra-footer-meta {
-            justify-content: center !important;
-            text-align: center !important;
+            justify-content: flex-start !important;
+            text-align: left !important;
         }
     }
 
