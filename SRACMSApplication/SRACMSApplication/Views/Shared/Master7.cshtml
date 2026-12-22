@@ -33,7 +33,7 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.min.css" />
 
 
-    <link href="@Url.Content("~/Content/Web/css/sra-typography.css?v=2")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Web/css/sra-typography.css?v=4")" rel="stylesheet" />
 </head>
 <body>
 
@@ -1153,7 +1153,6 @@
     @if (footerPartnerLogos.Count > 0)
     {
         <div class="sra-footer-partner-strip" aria-label="शासकीय विभागांचे लोगो">
-            <button type="button" class="sra-logo-back" aria-label="Previous logos">&#8249;</button>
             <div class="sra-footer-partner-track">
                 @for (var logoGroup = 0; logoGroup < 2; logoGroup++)
                 {
@@ -1167,19 +1166,13 @@
                     </div>
                 }
             </div>
-            <button type="button" class="sra-logo-forward" aria-label="Next logos">&#8250;</button>
         </div>
         <script>
             (function () {
-                var strip = document.querySelector('.sra-footer-partner-strip');
-                if (!strip) return;
-                var logos = strip.querySelector('.sra-footer-partner-logos');
-                strip.querySelector('.sra-logo-forward').addEventListener('click', function () {
-                    logos.appendChild(logos.firstElementChild);
-                });
-                strip.querySelector('.sra-logo-back').addEventListener('click', function () {
-                    logos.insertBefore(logos.lastElementChild, logos.firstElementChild);
-                });
+                var track = document.querySelector('.sra-footer-partner-track');
+                if (!track || track.children.length < 2) return;
+                track.children[1].setAttribute('aria-hidden', 'true');
+                track.children[1].querySelectorAll('a').forEach(function (link) { link.setAttribute('tabindex', '-1'); });
             })();
         </script>
     }
@@ -1334,13 +1327,13 @@
         <div class="sra-footer-contact-cards">
             <div class="sra-footer-contact-card">
                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                <div><h3>@(Session["Lang"].ToString() == "mr" ? "कार्यालयाचा पत्ता" : "Office address")</h3>
+                <div><h3>@(Session["Lang"].ToString() == "mr" ? "मुख्य कार्यालयीन पत्ता" : "Main Office Address")</h3>
                     <p>@Session["address1"]</p>
                 </div>
             </div>
             <div class="sra-footer-contact-card">
                 <i class="fas fa-building" aria-hidden="true"></i>
-                <div><h3>@(Session["Lang"].ToString() == "mr" ? "शाखा कार्यालय" : "Branch office")</h3>
+                <div><h3>@(Session["Lang"].ToString() == "mr" ? "शाखा कार्यालयीन पत्ता" : "Branch Office Address")</h3>
                     <p>@Session["address2"]</p>
                 </div>
             </div>
@@ -2636,10 +2629,10 @@
     .sra-footer-partner-strip {
         display: flex;
         align-items: center;
-        width: calc(100% - 96px);
+        width: 100%;
         box-sizing: border-box;
         gap: 10px;
-        margin: 12px auto 0;
+        margin: 0;
         padding: 10px 18px;
         border: 1px solid #d5e5f4;
         border-radius: 34px;
@@ -2647,42 +2640,38 @@
         box-shadow: 0 3px 12px rgba(22, 80, 135, .08);
     }
     .sra-footer-partner-strip .sra-footer-partner-track {
+        display: flex;
         flex: 1;
         min-width: 0;
-        width: auto;
-        animation: none;
+        width: max-content;
+        flex-shrink: 0;
+        animation: sra-footer-partner-scroll 36s linear infinite;
     }
     .sra-footer-partner-strip .sra-footer-partner-logos {
+        display: flex;
+        flex: 0 0 100%;
         width: 100%;
+        box-sizing: border-box;
         min-height: 116px;
         padding: 0;
+        align-items: center;
+        justify-content: space-around;
     }
-    .sra-footer-partner-strip .sra-footer-partner-logos[aria-hidden="true"] { display: none; }
+    .sra-footer-partner-strip .sra-footer-partner-logos[aria-hidden="true"] { display: flex !important; }
     .sra-footer-partner-strip .sra-footer-partner-link {
+        flex: 0 0 16.6667%;
+        min-width: 0;
         height: 106px;
         padding: 5px 14px;
         border-right: 1px solid #c9dbed;
     }
     .sra-footer-partner-strip .sra-footer-partner-link:last-child { border-right: 0; }
     .sra-footer-partner-strip .sra-footer-partner-link img { height: 96px; max-width: min(100%, 160px); object-fit: contain; object-position: center; }
-    .sra-logo-back, .sra-logo-forward {
-        display: grid;
-        place-items: center;
-        flex: 0 0 36px;
-        height: 36px;
-        border: 1px solid #c9dff2;
-        border-radius: 50%;
-        background: white;
-        color: #12457a;
-        font-size: 26px;
-        line-height: 1;
-        cursor: pointer;
-    }
-    .sra-logo-back:focus-visible, .sra-logo-forward:focus-visible { outline: 2px solid #155486; }
+    .sra-footer-partner-strip:hover .sra-footer-partner-track { animation-play-state: paused; }
+    @@keyframes sra-footer-partner-scroll { to { transform: translateX(-50%); } }
     @@media (max-width: 600px) {
-        .sra-footer-partner-strip { width: calc(100% - 32px); }
-        .sra-footer-partner-strip .sra-footer-partner-logos { flex-wrap: wrap; }
-        .sra-footer-partner-strip .sra-footer-partner-link { flex: 0 0 33.333%; height: 64px; }
+        .sra-footer-partner-strip .sra-footer-partner-logos { flex-wrap: nowrap; }
+        .sra-footer-partner-strip .sra-footer-partner-link { flex-basis: 33.333vw; height: 64px; }
         .sra-footer-partner-strip .sra-footer-partner-link img { height: 58px; }
     }
     .sra-footer-landscape {
