@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap');
+
+/* Use Inter and Mukta for site text while preserving icon fonts. */
+html body,
+html body *:not(i):not(svg):not(svg *):not(.material-icons):not(.glyphicon):not(.fa):not(.fas):not(.fab):not(.far):not([class*="fa-"]) {
+    font-family: 'Inter', 'Mukta', sans-serif !important;
+}
+
+html body {
+    font-size: 18px;
+}
+
+html body .sra-feature-title,
+html body .sra-footer-office-list li h6 {
+    font-size: 15px !important;
+}
+
+html body .header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a {
+    font-size: 16px !important;
+}
+
+html body .header-container .brand-name h4 {
+    font-size: clamp(21px, 1.7vw, 26px) !important;
+}
+
+html body .header-container .brand-name h6 {
+    font-size: 14px !important;
+}
+
+html body .sra-home-ribbon,
+html body .sra-home-ribbon .marqueText {
+    height: 56px;
+}
+
+html body .sra-home-ribbon .marqueText {
+    padding: 6px 0;
+    font-size: 32px !important;
+    line-height: 44px;
+}
+
+@media (max-width: 600px) {
+    html body .sra-home-ribbon,
+    html body .sra-home-ribbon .marqueText {
+        height: 42px;
+    }
+
+    html body .sra-home-ribbon .marqueText {
+        padding: 4px 0;
+        font-size: 24px !important;
+        line-height: 34px;
+    }
+}
+
+@media (max-width: 1138px) {
+    html body .header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a {
+        font-size: 14px !important;
+    }
+}
