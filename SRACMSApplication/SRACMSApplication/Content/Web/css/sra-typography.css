@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
 
 /* Use Inter and Mukta for site text while preserving icon fonts. */
 html body,
@@ -13,6 +13,12 @@ html body {
 html body .sra-feature-title,
 html body .sra-footer-office-list li h6 {
     font-size: 15px !important;
+}
+
+html body .home-leadership-section .home-minister-card .team-bottom h6,
+html body .home-leadership-section .home-minister-card .team-bottom p {
+    font-family: 'Noto Sans Devanagari', 'Mukta', sans-serif !important;
+    unicode-bidi: plaintext;
 }
 
 html body .header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a {
