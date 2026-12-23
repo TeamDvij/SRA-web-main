@@ -2237,6 +2237,7 @@
     <Content Include="Content\Web\js\jquery.chocolat.js" />
     <Content Include="Content\Web\js\jquery.min.js" />
     <Content Include="Content\Web\js\main.js" />
+    <Content Include="Content\Web\js\home-document-search.js" />
     <Content Include="Content\Web\js\modernizr.js" />
     <Content Include="Content\Web\js\owl.carousel.min.js" />
     <Content Include="Content\Web\js\wow.min.js" />

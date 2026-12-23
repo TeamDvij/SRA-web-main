@@ -2093,6 +2093,30 @@ namespace SRACMSApplication.Controllers
             return View(model);
         }
 
+        private static string NormalizeSearchText(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+            var text = value.Normalize(System.Text.NormalizationForm.FormC).ToLowerInvariant();
+            for (int i = 0; i < 10; i++)
+                text = text.Replace((char)('०' + i), (char)('0' + i));
+            return System.Text.RegularExpressions.Regex.Replace(text.Replace("\u200c", "").Replace("\u200d", ""), @"\s+", " ").Trim();
+        }
+
+        private static bool SearchWordMatches(string word, string candidate)
+        {
+            if (candidate.Contains(word)) return true;
+            if (word.Length < 4 || Math.Abs(word.Length - candidate.Length) > 1 || word.Any(char.IsDigit)) return false;
+            int i = 0, j = 0, edits = 0;
+            while (i < word.Length && j < candidate.Length)
+            {
+                if (word[i] == candidate[j]) { i++; j++; continue; }
+                if (++edits > 1) return false;
+                if (word.Length >= candidate.Length) i++;
+                if (candidate.Length >= word.Length) j++;
+            }
+            return edits + (word.Length - i) + (candidate.Length - j) <= 1;
+        }
+
         [HttpGet]
         public JsonResult SearchDocuments(string term)
         {
@@ -2100,7 +2124,7 @@ namespace SRACMSApplication.Controllers
 
             if (!string.IsNullOrEmpty(term))
             {
-                term = term.ToLower();
+                term = term.Trim().ToLowerInvariant();
 
                 var table1Results = db.other_order_3c_3d
                     .Where(x => x.project_new.project_name.Contains(term) && x.notice_type=="F" && x.order_type=="C" && x.active_status == "A")
@@ -2208,14 +2232,22 @@ namespace SRACMSApplication.Controllers
                    DocumentLink = x.doc_location + x.doc_name
                });
 
-                var table11Results = db.other_sra_rules
-              .Where(x => x.rule_name.Contains(term) && x.active_status == "A")
-              .Select(x => new DocumentSearchViewModel
-              {
-                  TableName = "झो.पु.प्रा.नियमावली",
-                  Source = x.rule_name + " - दि. " + x.rule_date.Day.ToString() + "/" + x.rule_date.Month.ToString() + "/" + x.rule_date.Year.ToString(),
-                  DocumentLink = x.doc_location + x.doc_name
-              });
+                var searchWords = NormalizeSearchText(term).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                var table11Results = db.other_sra_rules.Where(x => x.active_status == "A")
+                    .Select(x => new { x.rule_name, x.rule_name_eng, x.rule_year, x.rule_year_eng, x.rule_date, x.doc_location, x.doc_name })
+                    .ToList()
+                    .Where(x =>
+                    {
+                        var words = NormalizeSearchText(x.rule_name + " " + x.rule_name_eng + " " + x.rule_year + " " + x.rule_year_eng + " " + x.rule_date.Year + " नियमावली")
+                            .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        return searchWords.Length > 0 && searchWords.All(w => words.Any(c => SearchWordMatches(w, c)));
+                    })
+                    .Select(x => new DocumentSearchViewModel
+                    {
+                        TableName = "झो.पु.प्रा.नियमावली",
+                        Source = x.rule_name + " - दि. " + x.rule_date.ToString("dd/MM/yyyy"),
+                        DocumentLink = x.doc_location + x.doc_name
+                    }).ToList();
 
             var table12Results = db.mst_single_image_pdf
            .Where(x => x.title.Contains(term) && x.active_status == "A" && x.content_type != "AnnualReport" && x.file_type == "p" )
@@ -2270,7 +2302,6 @@ namespace SRACMSApplication.Controllers
               Source = x.title,
               DocumentLink = x.doc_location + x.doc_name
           });
-                var lst1 = db.other_rti_4c.Where(x => x.active_status == "A").OrderByDescending(x => x.id).ToList();
                 var table18Results = db.other_rti_4c
        .Where(x =>("माहितीचा अधिकार कायदा ४ ख " + x.year).Contains(term) && x.active_status == "A")
        .Select(x => new DocumentSearchViewModel
@@ -2280,27 +2311,30 @@ namespace SRACMSApplication.Controllers
            DocumentLink = x.doc_location + x.doc_name
        });
 
-                results = table1Results
-                    .Concat(table1_1Results)
-                    .Concat(table2Results)
-                    .Concat(table2_2Results)
-                    .Concat(table3Results)
-                    .Concat(table4Results)
-                    .Concat(table5Results)
-                    .Concat(table6Results)
-                    .Concat(table7Results)
-                    .Concat(table8Results)
-                    .Concat(table9Results)
-                    .Concat(table10Results)
-                    .Concat(table11Results)
-                    .Concat(table12Results)
-                    .Concat(table13Results)
-                    .Concat(table14Results)
-                    .Concat(table15Results)
-                    .Concat(table16Results)
-                    .Concat(table17Results)
-                    .Concat(table18Results)
-                    .ToList();
+                results.AddRange(table11Results);
+                // A failure in one document category must not discard matches from the others.
+                var categories = new[] {
+                    table1Results, table1_1Results, table2Results, table2_2Results,
+                    table3Results, table4Results, table5Results, table6Results,
+                    table7Results, table8Results, table9Results, table10Results,
+                    table12Results, table13Results, table14Results, table15Results,
+                    table16Results, table17Results, table18Results
+                };
+                int failedCategories = 0;
+                foreach (var category in categories)
+                {
+                    try { results.AddRange(category.Take(25).ToList()); }
+                    catch (Exception ex)
+                    {
+                        failedCategories++;
+                        System.Diagnostics.Trace.TraceError("Document search category failed: {0}", ex);
+                    }
+                }
+                if (failedCategories == categories.Length && results.Count == 0)
+                {
+                    Response.StatusCode = 503;
+                    Response.TrySkipIisCustomErrors = true;
+                }
             }
 
             return Json(results, JsonRequestBehavior.AllowGet);

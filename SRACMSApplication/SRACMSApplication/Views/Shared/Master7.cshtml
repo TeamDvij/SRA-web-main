@@ -2952,23 +2952,19 @@
 
         // Show search overlay
         $("#openSearch").on("click", function () {
-            $searchWrapper.fadeIn();
-            $searchInput.val("").focus();
-            $("#openSearch").on("click", function () {
-                $searchWrapper.fadeIn();
-                $searchInput.val("").focus();
-                $searchResults.html('<li class="list-group-item" style="padding: 10px; color: #6c757d; text-align: center;">Start typing to search...</li>').show();
-            });
-
-            // Add this to your input keyup or input event handler when user starts typing
-            $searchInput.on("input", function () {
-                if ($(this).val().trim() !== "") {
-                    $searchResults.html('<li class="list-group-item" style="padding: 10px; color: #6c757d; text-align: center;">Loading...</li>').show();
-                } else {
-                    $searchResults.html('<li class="list-group-item" style="padding: 10px; color: #6c757d; text-align: center;">Start typing to search...</li>').show();
-                }
-            });
+            $searchWrapper.stop(true, true).fadeIn();
+            $searchInput.focus();
         });
+
+        let pendingSearch = null;
+        let searchTimer = null;
+        let searchVersion = 0;
+        function showSearchMessage(message) {
+            $searchResults.empty().append($("<li>", {
+                "class": "list-group-item",
+                text: message
+            }).css({ padding: "10px", color: "#6c757d", textAlign: "center" })).show();
+        }
 
         // Hide search overlay
         $("#closeSearch").on("click", function () {
@@ -2979,33 +2975,51 @@
         // Fetch data when typing
         $searchInput.on("input", function () {
             const query = $(this).val().trim();
+            const version = ++searchVersion;
+            clearTimeout(searchTimer);
+            if (pendingSearch) pendingSearch.abort();
 
             if (query.length > 1) {
-                $.ajax({
+                showSearchMessage("शोध सुरू आहे...");
+                searchTimer = setTimeout(function () {
+                pendingSearch = $.ajax({
                     url: '@Url.Action("SearchDocuments", "Mr")',
                     data: { term: query },
                     success: function (data) {
+                        if (version !== searchVersion) return;
                         $searchResults.empty();
 
-                        if (data.length === 0) {
-    $searchResults.append('<li class="list-group-item" style="padding: 10px; color: #6c757d; text-align: center;">No documents found</li>');
-} else {
-    $.each(data, function (i, item) {
-        const docPath = '@Url.Content("~")' + item.DocumentLink.replace(/^~\//, '');
-        const listItem = `
-            <li class="list-group-item" style="padding: 0; border-bottom: 1px solid #eaeaea;">
-                <a href="${docPath}" target="_blank" style="color: #333; text-decoration: none; padding: 12px 15px; display: block; font-weight: 500;">
-                    <div style="font-size: 14px; margin-bottom: 2px;">${item.TableName}</div>
-                    <div style="font-size: 12px; color: #888;">${item.Source}</div>
-                </a>
-            </li>`;
-        $searchResults.append(listItem);
-    });
-}
+                        if (!Array.isArray(data) || data.length === 0) {
+                            showSearchMessage("कोणतेही दस्तऐवज सापडले नाहीत.");
+                            return;
+                        }
+                        $.each(data, function (i, item) {
+                            const path = (item.DocumentLink || "").trim();
+                            if (!path) return;
+                            const appRoot = '@Url.Content("~/")';
+                            let url;
+                            try {
+                                url = new URL(path.indexOf("~/") === 0 ? appRoot + path.substring(2) : path, window.location.origin + appRoot);
+                            } catch (error) {
+                                return;
+                            }
+                            if (url.protocol !== "http:" && url.protocol !== "https:") return;
+                            const link = $("<a>", { href: url.href, target: "_blank", rel: "noopener noreferrer" })
+                                .css({ color: "#333", textDecoration: "none", padding: "12px 15px", display: "block" });
+                            $("<div>").text(item.TableName || "").css({ fontSize: "16px", fontWeight: 600 }).appendTo(link);
+                            $("<div>").text(item.Source || "").css({ fontSize: "14px", color: "#666" }).appendTo(link);
+                            $("<li>", { "class": "list-group-item" }).css("padding", 0).append(link).appendTo($searchResults);
+                        });
+                        if (!$searchResults.children().length) showSearchMessage("कोणतेही दस्तऐवज सापडले नाहीत.");
+                    },
+                    error: function (xhr, status) {
+                        if (status !== "abort" && version === searchVersion)
+                            showSearchMessage("शोध पूर्ण झाला नाही. कृपया पुन्हा प्रयत्न करा.");
                     }
                 });
+                }, 250);
             } else {
-                $searchResults.empty();
+                showSearchMessage("शोधण्यासाठी किमान दोन अक्षरे टाइप करा.");
             }
         });
 

@@ -35,14 +35,22 @@
     </div>
 
     <section class="home-utility-bar" aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0924\u094D\u0935\u0930\u093F\u0924 \u0938\u0947\u0935\u093E" : "Quick services")">
-        <div class="home-document-search">
+        <form class="home-document-search" id="homeDocumentSearch" action="@Url.Action("SearchDocuments", "Mr")" method="get">
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-            <input id="homeSearchTerm"
+            <input id="homeSearchTerm" name="term" required
                    type="search"
                    placeholder="@(Session["Lang"].ToString() == "mr" ? "\u092F\u094B\u091C\u0928\u093E, \u092A\u0930\u093F\u092A\u0924\u094D\u0930\u0915\u0947 \u0915\u093F\u0902\u0935\u093E \u0936\u093E\u0938\u0928 \u0928\u093F\u0930\u094D\u0923\u092F \u0936\u094B\u0927\u093E..." : "Search schemes, circulars or government decisions...")"
                    aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0926\u0938\u094D\u0924\u0910\u0935\u091C \u0936\u094B\u0927\u093E" : "Search documents")">
-            <button id="homeSearchSubmit" type="button">@(Session["Lang"].ToString() == "mr" ? "\u0936\u094B\u0927\u093E" : "Search")</button>
-        </div>
+            <button id="homeSearchSubmit" type="submit">@(Session["Lang"].ToString() == "mr" ? "\u0936\u094B\u0927\u093E" : "Search")</button>
+        </form>
+        <dialog id="homeSearchDialog" aria-labelledby="homeSearchHeading">
+            <div class="home-search-panel">
+                <button type="button" class="home-search-close" aria-label="Close search">&times;</button>
+                <h2 id="homeSearchHeading">@(Session["Lang"].ToString() == "mr" ? "दस्तऐवज व परिपत्रके शोधा" : "Search documents and circulars")</h2>
+                <input id="dialogSearchTerm" type="search" autocomplete="off" aria-label="Search documents" />
+            </div>
+            <div id="homeSearchResults" class="home-search-results" aria-live="polite" hidden></div>
+        </dialog>
         <a class="home-action-card" href="@Url.Action("Yojana", "Mr")#targetSection">
             <span class="home-action-icon"><i class="fas fa-building" aria-hidden="true"></i></span>
             <span class="home-action-copy">
@@ -140,39 +148,49 @@
     <a class="youtube" href="https://www.youtube.com/channel/UCX2S496zLTUs9kYJgOZsE8g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
 </nav>
 
-<script>
-    (function () {
-        var homeSearchButton = document.getElementById("homeSearchSubmit");
-        var homeSearchTerm = document.getElementById("homeSearchTerm");
-        var searchTrigger = document.getElementById("openSearch");
-        var documentSearch = document.getElementById("docSearch");
-
-        if (!homeSearchButton || !homeSearchTerm || !searchTrigger || !documentSearch) {
-            console.error("The homepage document search controls are unavailable.");
-            return;
-        }
-
-        function openDocumentSearch() {
-            searchTrigger.click();
-            documentSearch.value = homeSearchTerm.value.trim();
-            documentSearch.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-
-        var carouselElement = document.getElementById("carouselExample");
-        if (carouselElement && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            && window.bootstrap && window.bootstrap.Carousel) {
-            window.bootstrap.Carousel.getOrCreateInstance(carouselElement).pause();
-        }
-
-        homeSearchButton.addEventListener("click", openDocumentSearch);
-        homeSearchTerm.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                openDocumentSearch();
-            }
-        });
-    }());
-</script>
+<script src="@Url.Content("~/Content/Web/js/home-document-search.js")?v=2" defer></script>
+<style>
+    #homeSearchDialog {
+        position: fixed;
+        top: 32px;
+        bottom: auto;
+        width: min(930px, calc(100% - 32px));
+        max-width: none;
+        max-height: calc(100vh - 64px);
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: #28333e;
+    }
+    #homeSearchDialog::backdrop { background: rgba(0, 0, 0, .62); }
+    .home-search-panel {
+        position: relative;
+        padding: 46px 20px 20px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+    }
+    #homeSearchHeading { margin: 0 0 22px; text-align: center; font-size: 26px; }
+    #dialogSearchTerm { width: 100%; padding: 9px 14px; border: 1px solid #b8cadd; border-radius: 5px; font-size: 17px; }
+    .home-search-close { position: absolute; top: 10px; right: 16px; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
+    #homeSearchDialog .home-search-results:not([hidden]) {
+        margin-top: 6px;
+        max-height: 45vh;
+        overflow-y: auto;
+        padding: 8px;
+        border: 1px solid #cbdbea;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(20, 55, 90, .18);
+        color: #173653;
+        text-align: left;
+    }
+    .home-search-results a { display: block; padding: 10px; color: #174b75; text-decoration: none; border-bottom: 1px solid #e0e7ef; }
+    .home-search-results a:hover, .home-search-results a:focus-visible { background: #eaf3fb; }
+    .home-search-results small { display: block; color: #52677a; }
+</style>
 
 <style>
     /* Remove the minister card surfaces while retaining the existing photos and labels. */
