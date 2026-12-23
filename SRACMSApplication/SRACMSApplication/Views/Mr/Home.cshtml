@@ -1,4 +1,4 @@
-﻿    @model SRACMSApplication.Models.homeModel
+    @model SRACMSApplication.Models.homeModel
 @{
     ViewBag.Title = "Home";
     Layout = @Session["Layout"].ToString();
@@ -8,11 +8,11 @@
 <!-- Bootstrap JS (Required for Carousel) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-<div class="container-fluid-slide-minister"  id="targetSection">
+<div class="container-fluid-slide-minister home-landing-hero" id="targetSection">
     <!-- Carousel Section -->
-    <div class="row justify-content-center">
+    <div class="row justify-content-center home-carousel-row">
         <div class="col-12">
-            <div id="carouselExample" class="carousel slide home-banner-carousel" data-bs-ride="carousel">
+            <div id="carouselExample" class="carousel slide carousel-fade home-banner-carousel" data-bs-ride="carousel">
                 <!-- Indicators -->
                 <div class="carousel-indicators">
                     @for (int i = 0; i < Model.banner_List.Count; i++)
@@ -24,127 +24,221 @@
                 <div class="carousel-inner">
                     @foreach (var item in Model.banner_List.Select((x, i) => new { Data = x, Index = i }))
                     {
-                        <div class="carousel-item @(item.Index == 0 ? "active" : "")" data-bs-interval="3000">
+                        <div class="carousel-item @(item.Index == 0 ? "active" : "")" data-bs-interval="5000">
                             <img class="d-block w-100 img-fluid" src="@Url.Content(item.Data.doc_location + item.Data.doc_name)" alt="Slide @item.Index">
                         </div>
                     }
                 </div>
 
-                <!-- Navigation Arrows -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                </button>
             </div>
         </div>
     </div>
 
-    <!-- Ministers Section (Single Horizontal Row) -->
-    <div class="row justify-content-center">
-        <div class="col-12">
-            <div class="team teamback">
-                <div class="d-flex flex-wrap justify-content-center home-ministers">
-                    <!-- gap-4 ensures equal spacing -->
-                    <!-- Minister 1 -->
-                    <div class="text-center home-minister-card">
-                        <div class="ih-item">
-                            <div class="img home-minister-photo">
-                                <img src="@Url.Content(@Model.minister1_Photo)" alt="img" class="minister-img img-fluid rounded">
-                            </div>
-                        </div>
-                        <div class="team-bottom mt-2">
-                            <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister1_Name : @Model.minister1_Name_eng)</h6>
-                            <p class="fw-bold text-danger fs-9">
-                                @(Session["Lang"].ToString() == "mr" ? "मा. मुख्यमंत्री" : "Hon. Chief Minister")
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Minister 2 -->
-                    <div class="text-center home-minister-card">
-                        <div class="ih-item">
-                            <div class="img home-minister-photo">
-                                <img src="@Url.Content(@Model.minister2_Photo)" alt="img" class="minister-img img-fluid rounded">
-                            </div>
-                        </div>
-                        <div class="team-bottom mt-2">
-                            <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister2_Name : @Model.minister2_Name_eng)</h6>
-                            <p class="fw-bold text-danger fs-9">
-                                @(Session["Lang"].ToString() == "mr" ? "मा. उपमुख्यमंत्री तथा गृहनिर्माण मंत्री" : "Hon. Deputy Chief Minister and Hon. Housing Minister")
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Minister 3 -->
-                    <div class="text-center home-minister-card">
-                        <div class="ih-item">
-                            <div class="img home-minister-photo">
-                                <img src="@Url.Content(@Model.minister3_Photo)" alt="img" class="minister-img img-fluid rounded">
-                            </div>
-                        </div>
-                        <div class="team-bottom mt-2">
-                            <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister3_Name : @Model.minister3_Name_eng)</h6>
-                            <p class="fw-bold text-danger fs-9">
-                                @(Session["Lang"].ToString() == "mr" ? "मा. उपमुख्यमंत्री" : "Hon. Deputy Chief Minister")
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Minister 4 -->
-                    <div class="text-center home-minister-card">
-                        <div class="ih-item">
-                            <div class="img home-minister-photo">
-                                <img src="@Url.Content(@Model.minister4_Photo)" alt="img" class="minister-img img-fluid rounded">
-                            </div>
-                        </div>
-                        <div class="team-bottom mt-2">
-                            <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister4_Name : @Model.minister4_Name_eng)</h6>
-                            <p class="fw-bold text-danger fs-9">
-                                @(Session["Lang"].ToString() == "mr" ? "मा. राज्यमंत्री गृहनिर्माण" : "Hon. Minister of State, Housing")
-                            </p>
-                        </div>
-                    </div>
-                    <!-- CEO 5 -->
-                    <div class="text-center home-minister-card">
-                        <div class="ih-item">
-                            <div class="img home-minister-photo">
-                                <img src="@Url.Content(@Model.ceoPhoto)" alt="img" class="minister-img img-fluid rounded">
-                            </div>
-                        </div>
-                        <div class="team-bottom mt-2">
-                            <h6>@(Session["Lang"].ToString() == "mr" ? @Model.ceoName : @Model.ceoName_eng)</h6>
-                            <p class="fw-bold text-danger fs-9">
-                                @(Session["Lang"].ToString() == "mr" ? "मा. मुख्य कार्यकारी अधिकारी" : "Hon. Chief Executive Officer")
-                            </p>
-                        </div>
-                    </div>
-                </div> <!-- End of flex container -->
+    <section class="home-utility-bar" aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0924\u094D\u0935\u0930\u093F\u0924 \u0938\u0947\u0935\u093E" : "Quick services")">
+        <form class="home-document-search" id="homeDocumentSearch" action="@Url.Action("SearchDocuments", "Mr")" method="get">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="homeSearchTerm" name="term" required
+                   type="search"
+                   placeholder="@(Session["Lang"].ToString() == "mr" ? "\u092F\u094B\u091C\u0928\u093E, \u092A\u0930\u093F\u092A\u0924\u094D\u0930\u0915\u0947 \u0915\u093F\u0902\u0935\u093E \u0936\u093E\u0938\u0928 \u0928\u093F\u0930\u094D\u0923\u092F \u0936\u094B\u0927\u093E..." : "Search schemes, circulars or government decisions...")"
+                   aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0926\u0938\u094D\u0924\u0910\u0935\u091C \u0936\u094B\u0927\u093E" : "Search documents")">
+            <button id="homeSearchSubmit" type="submit">@(Session["Lang"].ToString() == "mr" ? "\u0936\u094B\u0927\u093E" : "Search")</button>
+        </form>
+        <dialog id="homeSearchDialog" aria-labelledby="homeSearchHeading">
+            <div class="home-search-panel">
+                <button type="button" class="home-search-close" aria-label="Close search">&times;</button>
+                <h2 id="homeSearchHeading">@(Session["Lang"].ToString() == "mr" ? "दस्तऐवज व परिपत्रके शोधा" : "Search documents and circulars")</h2>
+                <input id="dialogSearchTerm" type="search" autocomplete="off" aria-label="Search documents" />
             </div>
-        </div>
-    </div>
+            <div id="homeSearchResults" class="home-search-results" aria-live="polite" hidden></div>
+        </dialog>
+        <a class="home-action-card" href="@Url.Action("Yojana", "Mr")#targetSection">
+            <span class="home-action-icon"><i class="fas fa-building" aria-hidden="true"></i></span>
+            <span class="home-action-copy">
+                <strong>@(Session["Lang"].ToString() == "mr" ? "\u091D\u094B\u092A\u0941\u092A\u094D\u0930\u093E \u092F\u094B\u091C\u0928\u093E" : "SRA schemes")</strong>
+                <small>@(Session["Lang"].ToString() == "mr" ? "\u092F\u094B\u091C\u0928\u093E \u0906\u0923\u093F \u0938\u0926\u0928\u093F\u0915\u093E\u0902\u091A\u0940 \u092E\u093E\u0939\u093F\u0924\u0940 \u092A\u093E\u0939\u093E" : "Explore schemes and housing information")</small>
+            </span>
+            <i class="fas fa-arrow-right home-action-arrow" aria-hidden="true"></i>
+        </a>
+    </section>
+
 </div>
+
+@section Leadership {
+    <section class="home-leadership-section" aria-label="@(Session["Lang"].ToString() == "mr" ? "मंत्रिमंडळ आणि प्राधिकरण नेतृत्व" : "Government and authority leadership")">
+        <div class="row justify-content-center home-leadership-row">
+            <div class="col-12">
+                <div class="team teamback home-leadership">
+                    <div class="d-flex flex-wrap justify-content-center home-ministers">
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister1_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister1_Name : Model.minister1_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister1_Name : @Model.minister1_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. मुख्यमंत्री" : "Hon. Chief Minister")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister2_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister2_Name : Model.minister2_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister2_Name : @Model.minister2_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. उपमुख्यमंत्री तथा गृहनिर्माण मंत्री" : "Hon. Deputy Chief Minister and Hon. Housing Minister")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister3_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister3_Name : Model.minister3_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister3_Name : @Model.minister3_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. उपमुख्यमंत्री" : "Hon. Deputy Chief Minister")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.minister4_Photo)" alt="@(Session["Lang"].ToString() == "mr" ? Model.minister4_Name : Model.minister4_Name_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.minister4_Name : @Model.minister4_Name_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. राज्यमंत्री गृहनिर्माण" : "Hon. Minister of State, Housing")
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center home-minister-card">
+                            <div class="ih-item">
+                                <div class="img home-minister-photo">
+                                    <img src="@Url.Content(@Model.ceoPhoto)" alt="@(Session["Lang"].ToString() == "mr" ? Model.ceoName : Model.ceoName_eng)" class="minister-img img-fluid rounded">
+                                </div>
+                            </div>
+                            <div class="team-bottom mt-2">
+                                <h6>@(Session["Lang"].ToString() == "mr" ? @Model.ceoName : @Model.ceoName_eng)</h6>
+                                <p class="fw-bold text-danger fs-9">
+                                    @(Session["Lang"].ToString() == "mr" ? "मा. मुख्य कार्यकारी अधिकारी" : "Hon. Chief Executive Officer")
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<nav class="home-social-dock" aria-label="@(Session["Lang"].ToString() == "mr" ? "सामाजिक माध्यमे" : "Social media")">
+    <a class="facebook" href="https://www.facebook.com/slumrehabilitationauthoritypune/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+    <a class="instagram" href="https://www.instagram.com/srapune30june2005/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+    <a class="whatsapp" href="https://wa.me/919270765087?text=Hi" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    <a class="youtube" href="https://www.youtube.com/channel/UCX2S496zLTUs9kYJgOZsE8g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+</nav>
+
+<script src="@Url.Content("~/Content/Web/js/home-document-search.js")?v=2" defer></script>
+<style>
+    #homeSearchDialog {
+        position: fixed;
+        top: 32px;
+        bottom: auto;
+        width: min(930px, calc(100% - 32px));
+        max-width: none;
+        max-height: calc(100vh - 64px);
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+        overflow: auto;
+        background: transparent;
+        color: #28333e;
+    }
+    #homeSearchDialog::backdrop { background: rgba(0, 0, 0, .62); }
+    .home-search-panel {
+        position: relative;
+        padding: 46px 20px 20px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+    }
+    #homeSearchHeading { margin: 0 0 22px; text-align: center; font-size: 26px; }
+    #dialogSearchTerm { width: 100%; padding: 9px 14px; border: 1px solid #b8cadd; border-radius: 5px; font-size: 17px; }
+    .home-search-close { position: absolute; top: 10px; right: 16px; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
+    #homeSearchDialog .home-search-results:not([hidden]) {
+        margin-top: 6px;
+        max-height: 45vh;
+        overflow-y: auto;
+        padding: 8px;
+        border: 1px solid #cbdbea;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(20, 55, 90, .18);
+        color: #173653;
+        text-align: left;
+    }
+    .home-search-results a { display: block; padding: 10px; color: #174b75; text-decoration: none; border-bottom: 1px solid #e0e7ef; }
+    .home-search-results a:hover, .home-search-results a:focus-visible { background: #eaf3fb; }
+    .home-search-results small { display: block; color: #52677a; }
+</style>
+
+<style>
+    /* Remove the minister card surfaces while retaining the existing photos and labels. */
+    .home-leadership-section .home-ministers > .home-minister-card,
+    .sra-home-content .home-leadership-section .home-ministers > .home-minister-card {
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .home-leadership-section .home-minister-photo,
+    .home-leadership-section .home-minister-card .ih-item {
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .home-leadership-section .home-minister-card img.minister-img {
+        border-radius: 0 !important;
+    }
+</style>
 
 <style>
     /* View-only sizing keeps every language and slide on the same visual frame. */
     .container-fluid-slide-minister,
+    .home-leadership-section,
     .container-fluid-slide-minister .team.teamback,
-    .container-fluid-slide-minister .home-ministers {
+    .home-leadership-section .team.teamback,
+    .container-fluid-slide-minister .home-ministers,
+    .home-leadership-section .home-ministers {
         width: 100%;
         max-width: 100%;
     }
 
-    #carouselExample.home-banner-carousel .carousel-item {
-        height: auto;
+    .home-leadership-section {
+        padding: 8px 0 16px;
+        background: #fff;
     }
 
-    #carouselExample.home-banner-carousel .carousel-item img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-width: 100%;
-        object-fit: initial;
+    .home-leadership-section .home-leadership-row {
+        margin: 0;
+    }
+
+    .home-leadership-section .home-leadership-row > .col-12 {
+        padding: 0;
     }
 
     .home-ministers {
@@ -161,12 +255,15 @@
         align-items: center;
         min-width: 150px;
         padding: 4px 8px;
-        border: 1px solid rgba(21, 67, 112, .08);
-        border-radius: 14px;
-        background: #fff;
-        box-shadow: 0 5px 16px rgba(23, 53, 83, .08);
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        transition: transform .3s ease;
+    }
+
+    .home-leadership-section.is-visible .home-minister-card {
         animation: minister-card-enter .65s ease both;
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
 
     .home-ministers .home-minister-card:nth-child(2) { animation-delay: .08s; }
@@ -174,18 +271,18 @@
     .home-ministers .home-minister-card:nth-child(4) { animation-delay: .24s; }
     .home-ministers .home-minister-card:nth-child(5) { animation-delay: .32s; }
 
-    .home-ministers .home-minister-card:hover {
+    .home-ministers .home-minister-card:hover,
+    .home-ministers .home-minister-card:focus-within {
         z-index: 1;
-        transform: translateY(-6px);
-        border-color: rgba(23, 104, 166, .28);
-        box-shadow: 0 14px 28px rgba(23, 53, 83, .16);
+        transform: translateY(-4px);
     }
 
     .home-minister-card img.minister-img {
         transition: transform .35s ease;
     }
 
-    .home-minister-card:hover img.minister-img {
+    .home-minister-card:hover img.minister-img,
+    .home-minister-card:focus-within img.minister-img {
         transform: scale(1.04);
     }
 
@@ -198,6 +295,13 @@
         .home-ministers .home-minister-card {
             animation: none;
             transition: none;
+        }
+
+        .home-ministers .home-minister-card:hover,
+        .home-ministers .home-minister-card:focus-within,
+        .home-minister-card:hover img.minister-img,
+        .home-minister-card:focus-within img.minister-img {
+            transform: none;
         }
 
         .home-minister-card img.minister-img {
@@ -213,8 +317,8 @@
 
     .home-minister-card .home-minister-photo {
         display: flex;
-        width: 120px;
-        height: 120px;
+        width: 168px;
+        height: 168px;
         max-width: none;
         max-height: none;
         align-items: flex-end;
@@ -224,8 +328,8 @@
 
     .home-minister-card img.minister-img {
         display: block;
-        width: 110px;
-        height: 116px;
+        width: 158px;
+        height: 164px;
         max-width: 100%;
         object-fit: contain;
         object-position: center bottom;
@@ -249,11 +353,7 @@
     }
 
     .home-minister-card .team-bottom p {
-        min-height: 2.6em;
-        margin: 4px 0 0;
-        font-size: clamp(10px, 0.85vw, 12px);
-        line-height: 1.35;
-        transform: none;
+        display: none;
     }
 
     @@media (max-width: 575.98px) {
@@ -266,8 +366,327 @@
             flex-basis: 145px;
             min-width: 135px;
         }
+
+        .home-minister-card .home-minister-photo {
+            width: 140px;
+            height: 140px;
+        }
+
+        .home-minister-card img.minister-img {
+            width: 132px;
+            height: 136px;
+        }
     }
+
+    /* Keep the minister profiles in the page flow while giving them stronger visual focus. */
+    #carouselExample.home-banner-carousel {
+        overflow: hidden;
+        border: 1px solid rgba(21, 67, 112, .12);
+        border-radius: 16px;
+        background: #f1f6fc;
+        box-shadow: 0 12px 30px rgba(18, 55, 96, .16);
+    }
+
+    #carouselExample.home-banner-carousel .carousel-inner,
+    #carouselExample.home-banner-carousel .carousel-item,
+    #carouselExample.home-banner-carousel .carousel-item img {
+        border-radius: 16px;
+    }
+
+    #carouselExample.home-banner-carousel .carousel-control-prev,
+    #carouselExample.home-banner-carousel .carousel-control-next {
+        top: 50%;
+        bottom: auto;
+        width: 44px;
+        height: 44px;
+        margin: 0 14px;
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 50%;
+        background: rgba(12, 49, 91, .68);
+        opacity: .95;
+        transform: translateY(-50%);
+    }
+
+    .container-fluid-slide-minister .team.teamback {
+        padding: 10px 0 18px;
+        background: linear-gradient(180deg, #f2f7fd, #fff 80%);
+    }
+
+    .home-ministers .home-minister-card {
+        min-width: 160px;
+        padding: 10px 12px 14px;
+        border: 1px solid #dce6f1;
+        border-top: 3px solid #1b659d;
+        border-radius: 17px;
+        background: linear-gradient(180deg, #fff, #fbfdff);
+        box-shadow: 0 8px 20px rgba(21, 55, 91, .10);
+    }
+
+    .home-ministers .home-minister-card:first-child {
+        border-top-color: #c69a3a;
+        box-shadow: 0 9px 24px rgba(145, 105, 25, .15);
+    }
+
+    .home-minister-card .home-minister-photo {
+        width: 132px;
+        height: 136px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #edf5fc, #fff);
+    }
+
+    .home-minister-card img.minister-img {
+        width: 126px;
+        height: 132px;
+    }
+
+    .home-minister-card .team-bottom h6 {
+        color: #12365f;
+        font-size: clamp(14px, 1.05vw, 16px);
+        font-weight: 700;
+    }
+
+    .home-minister-card .team-bottom p {
+        color: #a32134;
+        font-size: clamp(12px, .9vw, 13px);
+        font-weight: 600;
+    }
+
+    @@media (max-width: 575.98px) {
+        .home-minister-card .home-minister-photo { width: 116px; height: 120px; }
+        .home-minister-card img.minister-img { width: 110px; height: 116px; }
+    }
+
+    /* Plain minister portraits on the shared white section background. */
+    .container-fluid-slide-minister .team.teamback { background: #fff; }
+    .container-fluid-slide-minister .team.teamback > .home-ministers,
+    .container-fluid-slide-minister .team.teamback .home-ministers {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: start;
+        justify-content: initial;
+        gap: clamp(12px, 1.5vw, 24px);
+        padding: 18px clamp(8px, 1vw, 18px) 22px;
+        background: #fff;
+    }
+    .container-fluid-slide-minister .home-ministers .home-minister-card {
+        min-width: 0;
+        width: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        animation: none;
+        transition: none;
+    }
+    .container-fluid-slide-minister .home-minister-card .home-minister-photo {
+        width: 100%;
+        height: clamp(190px, 20vw, 280px);
+        border-radius: 0;
+        background: transparent;
+    }
+    .container-fluid-slide-minister .home-minister-card img.minister-img {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+        transform: none;
+    }
+    .container-fluid-slide-minister .home-minister-card .team-bottom { margin-top: 10px; }
+    .container-fluid-slide-minister .home-minister-card .team-bottom h6 {
+        min-height: 2.5em;
+        color: #12365f;
+        font-size: clamp(14px, 1.15vw, 17px);
+        font-weight: 800;
+        line-height: 1.3;
+    }
+    .container-fluid-slide-minister .home-minister-card .team-bottom p {
+        min-height: 2.2em;
+        color: #a32134;
+        font-size: clamp(12px, .95vw, 15px);
+        font-weight: 700;
+    }
+
+    @@media (max-width: 767.98px) {
+        .container-fluid-slide-minister .team.teamback > .home-ministers,
+        .container-fluid-slide-minister .team.teamback .home-ministers { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 10px 20px; }
+        .container-fluid-slide-minister .home-minister-card .home-minister-photo { height: clamp(150px, 42vw, 205px); }
+        .container-fluid-slide-minister .home-minister-card .team-bottom h6 { font-size: 14px; }
+        .container-fluid-slide-minister .home-minister-card .team-bottom p { font-size: 12px; }
+    }
+
+    .home-banner-stage { position: relative; width: 100%; }
+
+    .home-banner-ministers-overlay {
+        position: absolute;
+        z-index: 5;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: clamp(12px, 2.5vw, 32px);
+        border-radius: 16px;
+        background: rgba(231, 239, 249, .52);
+        backdrop-filter: blur(8px);
+        opacity: 1;
+        visibility: visible;
+        transition: opacity .35s ease, visibility .35s ease;
+        pointer-events: none;
+    }
+
+    .home-banner-ministers-overlay.is-scrolled { opacity: 0; visibility: hidden; }
+
+    .home-banner-ministers-panel {
+        width: min(1280px, 100%);
+        padding: 18px 20px;
+        border: 1px solid rgba(255, 255, 255, .9);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, .96);
+        box-shadow: 0 14px 36px rgba(18, 52, 91, .19);
+    }
+
+    .home-banner-minister-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+
+    .home-banner-minister-item {
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        text-align: center;
+    }
+
+    .home-banner-minister-photo {
+        display: flex;
+        width: clamp(150px, 15vw, 210px);
+        height: clamp(160px, 20vw, 250px);
+        flex: 0 0 auto;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: visible;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .home-banner-minister-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+    .home-banner-minister-details { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+    .home-banner-minister-details strong {
+        color: #12365f;
+        font-size: clamp(14px, 1.15vw, 17px);
+        font-weight: 800;
+        line-height: 1.35;
+    }
+    .home-banner-minister-details span { color: #a32134; font-size: clamp(12px, .95vw, 15px); font-weight: 700; line-height: 1.3; }
+
+    @@media (min-width: 992px) {
+        .home-banner-stage { height: max(520px, calc(100vh - 110px)); }
+        #carouselExample.home-banner-carousel,
+        #carouselExample.home-banner-carousel .carousel-inner,
+        #carouselExample.home-banner-carousel .carousel-item,
+        #carouselExample.home-banner-carousel .carousel-item img { height: 100%; }
+        #carouselExample.home-banner-carousel .carousel-item img { width: 100%; object-fit: fill; }
+    }
+
+    @@media (max-width: 575.98px) {
+        .home-banner-ministers-overlay { padding: 4px; }
+        .home-banner-ministers-panel { padding: 6px; border-radius: 12px; }
+        .home-banner-minister-list { gap: 2px; }
+        .home-banner-minister-item { gap: 3px; }
+        .home-banner-minister-photo { width: min(100%, 92px); height: clamp(100px, 22vw, 130px); }
+        .home-banner-minister-details { gap: 1px; }
+        .home-banner-minister-details strong { display: -webkit-box; overflow: hidden; font-size: 8px; line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .home-banner-minister-details span { display: -webkit-box; overflow: hidden; font-size: 7px; line-height: 1.1; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    }
+
+    @@media (max-width: 767.98px) {
+        #targetSection.container-fluid-slide-minister {
+            width: calc(100% - 24px);
+            max-width: 540px;
+            margin: 14px auto !important;
+            padding: 12px;
+            overflow: visible;
+            border: 1px solid #dce4ee;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(26, 54, 86, .08);
+        }
+        #targetSection .home-banner-stage { height: auto; overflow: hidden; border-radius: 12px; }
+        #targetSection #carouselExample,
+        #targetSection #carouselExample .carousel-inner,
+        #targetSection #carouselExample .carousel-item { height: auto; }
+        #targetSection #carouselExample .carousel-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 160px;
+            object-fit: contain;
+        }
+        #targetSection .home-banner-ministers-overlay { display: none !important; }
+        #targetSection .team.teamback { padding: 0; background: #fff; }
+        #targetSection .team.teamback > .home-ministers {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px 12px;
+            padding: 26px 4px 12px;
+        }
+        #targetSection .home-minister-card .home-minister-photo { height: clamp(125px, 34vw, 170px); }
+        #targetSection .home-minister-card img.minister-img { object-fit: contain; }
+        #targetSection .home-minister-card .team-bottom { margin-top: 10px; }
+        #targetSection .home-minister-card .team-bottom h6 {
+            min-height: 2.6em;
+            font-size: clamp(15px, 4vw, 20px);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        #targetSection .home-minister-card .team-bottom p {
+            min-height: 2.4em;
+            margin: 10px 0 0;
+            font-size: clamp(13px, 3.5vw, 17px);
+            line-height: 1.4;
+        }
+        #targetSection .home-ministers > .home-minister-card:last-child {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: min(50%, 220px);
+        }
+    }
+
 </style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var leadershipSection = document.querySelector(".home-leadership-section");
+        if (!leadershipSection) {
+            return;
+        }
+
+        if (!("IntersectionObserver" in window)) {
+            leadershipSection.classList.add("is-visible");
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                leadershipSection.classList.add("is-visible");
+                observer.disconnect();
+            }
+        }, { threshold: 0.2 });
+
+        observer.observe(leadershipSection);
+    });
+</script>
 
 
 

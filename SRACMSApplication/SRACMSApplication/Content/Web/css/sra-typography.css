@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+/* Use Inter and Mukta for site text while preserving icon fonts. */
+html body,
+html body *:not(i):not(svg):not(svg *):not(.material-icons):not(.glyphicon):not(.fa):not(.fas):not(.fab):not(.far):not([class*="fa-"]) {
+    font-family: 'Inter', 'Mukta', sans-serif !important;
+}
+
+html body {
+    font-size: 18px;
+}
+
+html body .sra-feature-title,
+html body .sra-footer-office-list li h6 {
+    font-size: 15px !important;
+}
+
+html body .home-leadership-section .home-minister-card .team-bottom h6,
+html body .home-leadership-section .home-minister-card .team-bottom p {
+    font-family: 'Noto Sans Devanagari', 'Mukta', sans-serif !important;
+    unicode-bidi: plaintext;
+}
+
+/* Keep listing tables and their DataTables controls consistent across pages. */
+html body table.dataTable th,
+html body table.dataTable td,
+html body .dataTables_wrapper,
+html body .dataTables_wrapper input,
+html body .dataTables_wrapper select,
+html body .dataTables_wrapper .paginate_button {
+    font-size: 18px !important;
+}
+
+html body .header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a {
+    font-size: 16px !important;
+}
+
+html body .header-container .brand-name h4 {
+    font-size: clamp(21px, 1.7vw, 26px) !important;
+}
+
+html body .header-container .brand-name h6 {
+    font-size: 14px !important;
+}
+
+html body .sra-home-ribbon,
+html body .sra-home-ribbon .marqueText {
+    height: 48px;
+}
+
+html body .sra-home-ribbon .marqueText {
+    padding: 2px 0;
+    font-family: 'Mukta', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    line-height: 44px;
+}
+html body .sra-home-ribbon .marqueText > b {
+    font-family: 'Mukta', sans-serif !important;
+    font-size: 19px !important;
+    line-height: 44px !important;
+}
+
+@media (max-width: 600px) {
+    html body .sra-home-ribbon,
+    html body .sra-home-ribbon .marqueText {
+        height: 40px;
+    }
+
+    html body .sra-home-ribbon .marqueText {
+        padding: 2px 0;
+        font-family: 'Mukta', sans-serif !important;
+        font-size: 18px !important;
+        line-height: 34px;
+    }
+    html body .sra-home-ribbon .marqueText > b {
+        font-size: 18px !important;
+        line-height: 34px !important;
+    }
+}
+
+@media (max-width: 1138px) {
+    html body .header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a {
+        font-size: 14px !important;
+    }
+}
