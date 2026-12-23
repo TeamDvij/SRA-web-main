@@ -21,6 +21,16 @@ html body .home-leadership-section .home-minister-card .team-bottom p {
     unicode-bidi: plaintext;
 }
 
+/* Keep listing tables and their DataTables controls consistent across pages. */
+html body table.dataTable th,
+html body table.dataTable td,
+html body .dataTables_wrapper,
+html body .dataTables_wrapper input,
+html body .dataTables_wrapper select,
+html body .dataTables_wrapper .paginate_button {
+    font-size: 18px !important;
+}
+
 html body .header .navbar > ul > li:not(.sra-nav-rts):not(.sra-nav-gras) > a {
     font-size: 16px !important;
 }
