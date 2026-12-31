@@ -174,7 +174,7 @@
             </ul>
         </div>
     </div>
-<header class="header sra-main-header">
+<header class="header sra-main-header" id="sraMainHeader">
     <div class="sra-header-bg"></div>
             <div class="header-container">
             <a href="@Url.Content("~/Mr")" aria-label="@(Session["Lang"].ToString() == "mr" ? "मुख्यपृष्ठ" : "Home")">
@@ -194,10 +194,9 @@
             <div class="brand-name @(Session["Lang"].ToString() == "mr" ? "" : "brand-name-english")">
                 <h4 class="fs-3" style="color: #143e6b; font-weight: bold;">@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे")</h4>
                 <h6 style="color: #155486;">(गृहनिर्माण विभाग, महाराष्ट्र शासन)</h6>
+            </div>
                 <nav class="navbar" id="myTopnav" style="justify-content: center; height: 45px; font-size:medium">
-                    <div class="menu-toggle" id="menu-toggle">
-                        <span>&#9776;</span> <!-- Hamburger Icon -->
-                    </div>
+                    <button type="button" class="sra-menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
                     <ul id="nav-list">
                         @*<li><a class="link-3" href="@Url.Content("~/Mr")#targetSection"><i class="fa fa-home" style="color: #dc3545;"></i>@(Session["Lang"].ToString() == "mr" ? " मुख्यपृष्ठ" : " Home")</a></li>*@
                         <li class="sra-nav-home"><a class="link-3" href="@Url.Content("~/Mr")" aria-label="@(Session["Lang"].ToString() == "mr" ? "मुख्यपृष्ठ" : "Home")"><i class="fa fa-home" aria-hidden="true"></i></a></li>
@@ -313,7 +312,6 @@
                         <li class="sra-nav-emblem"><img src="@Url.Content("~/Content/images/navbar-state-emblem.png?v=2")" alt="State emblem" /></li>
                     </ul>
                 </nav>
-            </div>
 
             <img src="@Url.Content("~/Content/images/navbar-state-emblem.png?v=2")" alt="State emblem" class="logo2 sra-state-emblem">
         </div>
@@ -1400,6 +1398,110 @@
 </footer>
 
     <style>
+    /* Responsive header layout */
+    #sraMainHeader .header-container {
+        display: grid !important;
+        position: relative;
+        grid-template-columns: 88px minmax(190px, 1fr) minmax(0, 3fr) 72px !important;
+        grid-template-rows: auto;
+        gap: 12px !important;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    #sraMainHeader .header-container > a {
+        grid-column: 1; grid-row: 1;
+        width: 88px; height: auto; overflow: visible;
+        display: flex; align-items: center;
+    }
+    #sraMainHeader .sra-brand-mark {
+        width: 88px !important; height: 88px !important;
+        max-width: 100% !important; max-height: none !important;
+        object-fit: contain; transform: none; margin: 0 !important;
+    }
+    #sraMainHeader .brand-name {
+        display: block !important; grid-column: 2; grid-row: 1;
+        min-width: 0; padding: 0; text-align: left;
+    }
+    #sraMainHeader .brand-name h4, #sraMainHeader .brand-name h6 {
+        margin: 0; overflow-wrap: anywhere;
+    }
+    #sraMainHeader .navbar {
+        display: block; grid-column: 3; grid-row: 1;
+        width: 100%; height: auto !important;
+        margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+    }
+    #sraMainHeader .navbar > ul {
+        display: flex !important; flex-wrap: wrap !important;
+        justify-content: center !important; align-items: center;
+        gap: 4px 8px !important; width: 100%; margin: 0; padding: 0 !important;
+    }
+    #sraMainHeader .navbar > ul > li {
+        position: relative !important; top: auto !important; right: auto !important;
+        transform: none !important; flex: 0 0 auto;
+    }
+    #sraMainHeader .navbar > ul > li.sra-nav-emblem { display: none !important; }
+    #sraMainHeader .header-container > img.sra-state-emblem {
+        display: block !important; grid-column: 4; grid-row: 1;
+        width: 72px !important; height: 72px !important;
+        object-fit: contain; justify-self: center;
+    }
+    #sraMainHeader .sra-menu-toggle, #sraMainHeader .mobile-action-row { display: none !important; }
+    #mobileMenuToggle { display: none !important; }
+    @@media (max-width: 1359px) {
+        #sraMainHeader { padding: 8px 12px !important; }
+        #sraMainHeader .header-container {
+            grid-template-columns: 64px minmax(0, 1fr) 52px 44px !important;
+            grid-template-rows: auto auto;
+            gap: 8px !important;
+        }
+        #sraMainHeader .header-container > a { width: 64px; }
+        #sraMainHeader .sra-brand-mark { width: 64px !important; height: 64px !important; }
+        #sraMainHeader .header-container > img.sra-state-emblem {
+            grid-column: 3; width: 52px !important; height: 52px !important;
+        }
+        #sraMainHeader .navbar { display: contents; }
+        #sraMainHeader .sra-menu-toggle {
+            display: grid !important; place-items: center;
+            grid-column: 4; grid-row: 1; width: 44px; height: 44px;
+            border: 1px solid #cbdbea; border-radius: 8px;
+            background: #fff; color: #155486; font-size: 24px; cursor: pointer;
+        }
+        #sraMainHeader .navbar > ul {
+            display: none !important; grid-column: 1 / -1; grid-row: 2;
+            flex-direction: column; align-items: stretch;
+            background: #fff; border-radius: 10px; padding: 8px !important;
+            max-height: 70vh; overflow-y: auto;
+        }
+        #sraMainHeader .navbar > ul.show { display: flex !important; }
+        #sraMainHeader .navbar > ul > li { position: static !important; transform: none !important; }
+        #sraMainHeader .navbar > ul > li > a {
+            display: block; padding: 10px 12px !important; font-size: 16px !important;
+        }
+        #sraMainHeader .navbar .dropdown-menu {
+            display: none !important; position: static !important;
+            width: 100%; box-shadow: none; border: 0; padding: 4px 10px;
+        }
+        #sraMainHeader .navbar .dropdown.is-open > .dropdown-menu { display: block !important; }
+        #sraMainHeader .navbar .dropdown-menu a { font-size: 16px !important; }
+    }
+    @@media (max-width: 480px) {
+        #sraMainHeader .header-container { grid-template-columns: 48px minmax(0, 1fr) 36px 40px !important; gap: 5px !important; }
+        #sraMainHeader .header-container > a { width: 48px; }
+        #sraMainHeader .sra-brand-mark { width: 48px !important; height: 48px !important; }
+        #sraMainHeader .header-container > img.sra-state-emblem { width: 36px !important; height: 40px !important; }
+        #sraMainHeader .sra-menu-toggle { width: 40px; height: 40px; }
+        .sra-sticky-header-shell > .topnav {
+            flex-wrap: wrap !important; gap: 4px 8px !important;
+            padding: 5px 8px !important;
+        }
+        .sra-sticky-header-shell .topnav-contact,
+        .sra-sticky-header-shell .topnav-tools {
+            flex-wrap: wrap !important; gap: 5px !important;
+            min-width: 0; max-width: 100%; margin: 0 !important;
+        }
+        .sra-sticky-header-shell .topnav-email { overflow-wrap: anywhere; }
+    }
     .header .header-container .brand-name.brand-name-english h4 {
         font-size: clamp(17px, 1.35vw, 20px) !important;
         line-height: 1.25;
@@ -2871,15 +2973,56 @@
     }
 </script>
 <script>
-    // Get the elements
-    const menuToggle = document.getElementById('menu-toggle');
-    const navList = document.getElementById('nav-list');
-
-    // Add event listener for toggling
-    menuToggle.addEventListener('click', () => {
-        navList.classList.toggle('show'); // Toggle the 'show' class to display/hide the menu
-    });
-
+    (function () {
+        const header = document.getElementById('sraMainHeader');
+        const toggle = document.getElementById('menu-toggle');
+        const list = document.getElementById('nav-list');
+        const compact = window.matchMedia('(max-width: 1359px)');
+        if (!header || !toggle || !list) return;
+        const dropdowns = Array.from(list.querySelectorAll(':scope > .dropdown'));
+        function closeDropdowns(except) {
+            dropdowns.forEach(function (item) {
+                if (item === except) return;
+                item.classList.remove('is-open');
+                item.firstElementChild.setAttribute('aria-expanded', 'false');
+            });
+        }
+        function setMenu(open) {
+            list.classList.toggle('show', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            if (!open) closeDropdowns();
+        }
+        toggle.addEventListener('click', function () {
+            setMenu(!list.classList.contains('show'));
+        });
+        dropdowns.forEach(function (item) {
+            const link = item.firstElementChild;
+            link.setAttribute('aria-expanded', 'false');
+            link.addEventListener('click', function (event) {
+                if (!compact.matches) return;
+                event.preventDefault();
+                const open = !item.classList.contains('is-open');
+                closeDropdowns(item);
+                item.classList.toggle('is-open', open);
+                link.setAttribute('aria-expanded', String(open));
+            });
+        });
+        header.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            const open = list.querySelector('.dropdown.is-open');
+            if (open) {
+                closeDropdowns();
+                open.firstElementChild.focus();
+            } else if (compact.matches) {
+                setMenu(false);
+                toggle.focus();
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (!header.contains(event.target)) setMenu(false);
+        });
+        compact.addEventListener('change', function () { setMenu(false); });
+    }());
 </script>
 
 

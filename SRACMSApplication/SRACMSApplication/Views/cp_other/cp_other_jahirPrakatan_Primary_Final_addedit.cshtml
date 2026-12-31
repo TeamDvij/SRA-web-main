@@ -31,7 +31,7 @@
 @using (Html.BeginForm("cp_other_jahirPrakatan_Primary_Final_addedit", "cp_other", FormMethod.Post, new { enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
-    @Html.ValidationSummary(true)
+    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
 
     <div class="container-fluid">
         <!-- Page Heading -->

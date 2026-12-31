@@ -670,6 +670,29 @@ namespace SRACMSApplication.Controllers
                 }
             }
         }
+        private void PopulateJahirPrakatanFormLists(other_jahirPrakatanModel model)
+        {
+            model.typeList = new List<SelectListItem>
+            {
+                new SelectListItem { Text = "प्राथमिक", Value = "P" },
+                new SelectListItem { Text = "अंतिम", Value = "F" },
+                new SelectListItem { Text = "पुरवणी", Value = "S" },
+                new SelectListItem { Text = "आपिलात पात्र", Value = "A" }
+            };
+            model.notice_yadi_List = new List<SelectListItem>
+            {
+                new SelectListItem { Text = "नोटीस", Value = "N" },
+                new SelectListItem { Text = "यादी", Value = "L" }
+            };
+            model.sys_configList = new List<sys_config>();
+            model.yojna_List = new List<project_new>();
+            model.sys_configList = db.sys_config
+                .Where(x => x.sys_type == "ca_dept" && x.active_status == "A").ToList();
+            model.yojna_List = db.project_new
+                .Where(x => x.active_status == "A" || x.active_status == "R")
+                .OrderBy(x => x.Master_no).ToList();
+        }
+
         public ActionResult cp_other_jahirPrakatan_Primary_Final_addedit(long? id)
         {
             if (Session["UserID"] == null)
@@ -679,6 +702,7 @@ namespace SRACMSApplication.Controllers
             else
             {
                 other_jahirPrakatanModel model = new Models.other_jahirPrakatanModel();
+                ViewBag.Message = TempData["JahirPrakatanSaved"];
                 other_jahir_prakatan_primary_final_eligibility obj = new other_jahir_prakatan_primary_final_eligibility();
                 List<SelectListItem> lst1 = new List<SelectListItem>();
                 List<SelectListItem> lst2 = new List<SelectListItem>();
@@ -754,207 +778,108 @@ namespace SRACMSApplication.Controllers
         public ActionResult cp_other_jahirPrakatan_Primary_Final_addedit(other_jahirPrakatanModel model, HttpPostedFileBase postedFile)
         {
             if (Session["UserID"] == null)
-            {
                 return RedirectToAction("Login", "CPAdmin");
-            }
-            else
+
+            string createdFile = null;
+            bool saved = false;
+            try
             {
-                try
+                PopulateJahirPrakatanFormLists(model);
+                DateTime planDate;
+                if (!DateTime.TryParseExact(model.plan_date_New1, "dd-MM-yyyy",
+                    CultureInfo.InvariantCulture, DateTimeStyles.None, out planDate))
+                    ModelState.AddModelError("plan_date_New1", "Enter a date in dd-MM-yyyy format.");
+
+                string category = null;
+                switch (model.type)
                 {
-                    string filename = "";
-                    string extension = "";
+                    case "P": category = "Primary"; break;
+                    case "F": category = "Final"; break;
+                    case "S": category = "Supplymentory"; break;
+                    case "A": category = "Appeal"; break;
+                }
+                if (category == null || (model.is_notice_list != "N" && model.is_notice_list != "L"))
+                    ModelState.AddModelError("", "Select a valid notice type and list type.");
+                bool hasUpload = postedFile != null && postedFile.ContentLength > 0;
+                if (hasUpload && !string.Equals(Path.GetExtension(postedFile.FileName), ".pdf", StringComparison.OrdinalIgnoreCase))
+                    ModelState.AddModelError("", "Please select a PDF file.");
+                if (model.id == 0 && !hasUpload)
+                    ModelState.AddModelError("", "Please select a PDF file to upload.");
+                if (!ModelState.IsValid)
+                    return View(model);
 
-                    if (postedFile != null)
-                    {
-                        filename = System.IO.Path.GetFileNameWithoutExtension(postedFile.FileName);
-                        extension = System.IO.Path.GetExtension(postedFile.FileName);
-                        filename = filename + DateTime.Now.ToString("yymmssfff") + extension;
-                        if (extension != ".pdf")
-                        {
-                            ViewBag.fileExtensionMessage = "Please select pdf file";
-                            return View();
-                        }
-                    }
-                    other_jahir_prakatan_primary_final_eligibility obj = null;
-                    if (model.id != 0)
-                    {
-                        obj = db.other_jahir_prakatan_primary_final_eligibility.SingleOrDefault(x => x.id == model.id);
-                        if (obj == null)
-                        {
-                            return View();
-                        }
-                        else
-                        {
-                            obj.updated_by = Convert.ToInt32(Session["UserID"]);
-                            obj.updated_date = DateTime.Today;
-                            if (obj.updated_count == null)
-                                obj.updated_count = 1;
-                            else
-                                obj.updated_count += 1;
-                            //Delete Existing File
-                            if (obj.doc_name != "" && filename != "")
-                            {
-                                string file_name = System.IO.Path.Combine(Server.MapPath(obj.doc_location), obj.doc_name);
-                                FileInfo file = new FileInfo(file_name);
-                                if (file.Exists)
-                                    file.Delete(); //Delete file at particular location
-                            }
-                            //Move file if type or notice_yadi changed
-                            else if (obj.type != model.type || obj.is_notice_list != model.is_notice_list)
-                            {
-                                string sourceFile = System.IO.Path.Combine(Server.MapPath(obj.doc_location), obj.doc_name);
-                                string destinationFile = "";
-                                if (model.type == "P" && model.is_notice_list == "N")
-                                {
-                                    obj.doc_location = "~/Content/Documents/Public_Notices/Primary_Notice/";
-                                    destinationFile = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Primary_Notice"), obj.doc_name);
-                                }
-                                else if (model.type == "P" && model.is_notice_list == "L")
-                                {
-                                    obj.doc_location = "~/Content/Documents/Public_Notices/Primary_List/";
-                                    destinationFile = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Primary_List"), obj.doc_name);
-                                }
-                                else if (model.type == "F" && model.is_notice_list == "N")
-                                {
-                                    obj.doc_location = "~/Content/Documents/Public_Notices/Final_Notice/";
-                                    destinationFile = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Final_Notice"), obj.doc_name);
-                                }
-                                else if (model.type == "F" && model.is_notice_list == "L")
-                                {
-                                    obj.doc_location = "~/Content/Documents/Public_Notices/Final_List/";
-                                    destinationFile = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Final_List"), obj.doc_name);
-                                }
-                                // System.IO.File.Move(sourceFile, destinationFile);
-                                FileInfo file = new FileInfo(sourceFile);
-                                if (file.Exists)
-                                    file.MoveTo(destinationFile); //Move file at particular location
-                            }
-                        }
-                    }
-                    else
-                    {
-                        obj = new other_jahir_prakatan_primary_final_eligibility();
-                        obj.created_by = Convert.ToInt32(Session["UserID"]);
-                        obj.created_date = DateTime.Today;
-                    }
-                    obj.type = model.type;
-                    obj.is_notice_list = model.is_notice_list;
-                    obj.plan_name = model.plan_name;
-                    obj.plan_name_eng = model.plan_name_eng;
-                    DateTime dateTime = new DateTime();
-                    dateTime = Convert.ToDateTime(DateTime.ParseExact(model.plan_date_New1.ToString(), "dd-MM-yyyy", CultureInfo.InvariantCulture));
-                    obj.plan_date_New = dateTime;
-                    if (filename != "")
-                    {
-                        obj.doc_name = filename;
-                        //प्राथमिक 
-                        if (obj.type == "P" && obj.is_notice_list == "N")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Primary_Notice/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Primary_Notice"), filename);
-                        }
-                        else if (obj.type == "P" && obj.is_notice_list == "L")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Primary_List/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Primary_List"), filename);
-                        }
-                        //अंतिम 
-                        else if (obj.type == "F" && obj.is_notice_list == "N")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Final_Notice/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Final_Notice"), filename);
-                        }
-                        else if (obj.type == "F" && obj.is_notice_list == "L")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Final_List/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Final_List"), filename);
-                        }
-                        //पुरवणी 
-                        else if (obj.type == "S" && obj.is_notice_list == "N")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Supplymentory_Notice/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Supplymentory_Notice"), filename);
-                        }
-                        else if (obj.type == "S" && obj.is_notice_list == "L")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Supplymentory_List/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Supplymentory_List"), filename);
-                        }
-                        //आपिलात पात्र 
-                        else if (obj.type == "A" && obj.is_notice_list == "N")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Appeal_Notice/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Appeal_Notice"), filename);
-                        }
-                        else if (obj.type == "A" && obj.is_notice_list == "L")
-                        {
-                            obj.doc_location = "~/Content/Documents/Public_Notices/Appeal_List/";
-                            filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/Public_Notices/Appeal_List"), filename);
-                        }
-                        postedFile.SaveAs(filename); //Save file at particular location
-                    }
-                    obj.active_status = "A";
-                    obj.ca_dept = model.ca_dept;
-                    obj.ca_dept_id = model.ca_dept_id;
-                    obj.master_no_id = model.master_no_id;
-                    obj.remark_yojna = model.remark_yojna;
-
-                    if (model.id == 0)
-                        db.other_jahir_prakatan_primary_final_eligibility.Add(obj);
-                    else
-                        db.Entry(obj).State = System.Data.Entity.EntityState.Modified;
-                    db.SaveChanges();
-                    ViewBag.Message = "Record Submitted Successfully!";
-                    List<SelectListItem> lst1 = new List<SelectListItem>();
-                    List<SelectListItem> lst2 = new List<SelectListItem>();
-                    lst1.Add(new SelectListItem
-                    {
-                        Text = "प्राथमिक",
-                        Value = "P"
-                    });
-                    lst1.Add(new SelectListItem
-                    {
-                        Text = "अंतिम",
-                        Value = "F"
-                    });
-                     lst1.Add(new SelectListItem
+                var obj = model.id == 0 ? new other_jahir_prakatan_primary_final_eligibility() :
+                    db.other_jahir_prakatan_primary_final_eligibility.SingleOrDefault(x => x.id == model.id);
+                if (obj == null)
                 {
-                    Text = "पुरवणी",
-                    Value = "S"
-                });
-                    lst1.Add(new SelectListItem
-                    {
-                        Text = "आपिलात पात्र",
-                        Value = "A"
-                    });
-                    model.typeList = lst1;
-                    lst2.Add(new SelectListItem
-                    {
-                        Text = "नोटीस",
-                        Value = "N"
-                    });
-                    lst2.Add(new SelectListItem
-                    {
-                        Text = "यादी",
-                        Value = "L"
-                    });
-                    model.notice_yadi_List = lst2;
-
-                    //सक्षम list
-                    var lst_bank = db.sys_config.ToList<sys_config>().Where(a => a.sys_type == "ca_dept" && a.active_status == "A");
-                    model.sys_configList = lst_bank.ToList();
-
-                    //योजना list
-                    var lst_yojna = db.project_new.ToList<project_new>().Where(a => a.active_status == "A" || a.active_status == "R").OrderBy(a => a.Master_no);
-                    model.yojna_List = lst_yojna.ToList();
-
+                    ModelState.AddModelError("", "The record could not be found.");
                     return View(model);
                 }
-                catch (Exception)
+                string folder = "~/Content/Documents/Public_Notices/" + category +
+                    (model.is_notice_list == "N" ? "_Notice/" : "_List/");
+                string oldFile = null;
+                if (!string.IsNullOrEmpty(obj.doc_name) && !string.IsNullOrEmpty(obj.doc_location))
+                    oldFile = Path.Combine(Server.MapPath(obj.doc_location), obj.doc_name);
+
+                if (hasUpload || (oldFile != null && obj.doc_location != folder))
                 {
-                    ViewBag.Message = "Something went wrong";
-                    return View(model);
+                    string directory = Server.MapPath(folder);
+                    Directory.CreateDirectory(directory);
+                    string name = hasUpload ? Path.GetFileNameWithoutExtension(postedFile.FileName) :
+                        Path.GetFileNameWithoutExtension(obj.doc_name);
+                    name = name + "_" + Guid.NewGuid().ToString("N") + ".pdf";
+                    createdFile = Path.Combine(directory, name);
+                    if (hasUpload)
+                        postedFile.SaveAs(createdFile);
+                    else
+                        System.IO.File.Copy(oldFile, createdFile);
+                    obj.doc_name = name;
+                    obj.doc_location = folder;
                 }
+                obj.type = model.type;
+                obj.is_notice_list = model.is_notice_list;
+                obj.plan_name = model.plan_name;
+                obj.plan_name_eng = model.plan_name_eng;
+                obj.plan_date_New = planDate;
+                obj.ca_dept = model.ca_dept;
+                obj.ca_dept_id = model.ca_dept_id;
+                obj.master_no_id = model.master_no_id;
+                obj.remark_yojna = model.remark_yojna;
+                obj.active_status = "A";
+                if (model.id == 0)
+                {
+                    obj.created_by = Convert.ToInt32(Session["UserID"]);
+                    obj.created_date = DateTime.Today;
+                    db.other_jahir_prakatan_primary_final_eligibility.Add(obj);
+                }
+                else
+                {
+                    obj.updated_by = Convert.ToInt32(Session["UserID"]);
+                    obj.updated_date = DateTime.Today;
+                    obj.updated_count = (obj.updated_count ?? 0) + 1;
+                }
+                db.SaveChanges();
+                saved = true;
+                if (createdFile != null && oldFile != null && !string.Equals(oldFile, createdFile, StringComparison.OrdinalIgnoreCase))
+                {
+                    try { if (System.IO.File.Exists(oldFile)) System.IO.File.Delete(oldFile); }
+                    catch (Exception cleanupError) { System.Diagnostics.Trace.TraceError("Previous document cleanup failed: {0}", cleanupError); }
+                }
+                TempData["JahirPrakatanSaved"] = "Record submitted successfully.";
+                return RedirectToAction("cp_other_jahirPrakatan_Primary_Final_addedit", new { id = obj.id });
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Public notice submission failed: {0}", ex);
+                if (!saved && createdFile != null)
+                {
+                    try { if (System.IO.File.Exists(createdFile)) System.IO.File.Delete(createdFile); }
+                    catch (Exception cleanupError) { System.Diagnostics.Trace.TraceError("Upload cleanup failed: {0}", cleanupError); }
+                }
+                ModelState.AddModelError("", ex is IOException || ex is UnauthorizedAccessException
+                    ? "The PDF could not be saved. Check the document folder and its write permissions."
+                    : "The record could not be saved. Please try again or contact the administrator.");
+                return View(model);
             }
         }
 
