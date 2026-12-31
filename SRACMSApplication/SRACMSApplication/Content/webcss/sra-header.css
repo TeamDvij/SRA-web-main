@@ -1311,14 +1311,16 @@ body {
     }
 
     .header-container > a {
-        width: 80px;
+        width: 98px;
         height: 88px;
-        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
     }
 
     .header-container .sra-brand-mark {
         margin: 0 !important;
-        transform: scaleX(1.15);
+        transform: none;
     }
 
     .header .navbar > ul {
