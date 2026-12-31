@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -959,6 +959,27 @@ namespace SRACMSApplication.Controllers
                 }
             }
         }
+        private void PopulateSra3c3dFormLists(other_order_3c_3dModel model)
+        {
+            model.order_typeList = new List<SelectListItem>
+            {
+                new SelectListItem { Text = "३क", Value = "C" },
+                new SelectListItem { Text = "३ड", Value = "D" }
+            };
+            model.notice_type_List = new List<SelectListItem>
+            {
+                new SelectListItem { Text = "पूर्व सूचना", Value = "A" },
+                new SelectListItem { Text = "अंतिम सूचना", Value = "F" }
+            };
+            model.sys_configList = new List<sys_config>();
+            model.yojna_List = new List<project_new>();
+            model.sys_configList = db.sys_config
+                .Where(x => x.sys_type == "ca_dept" && x.active_status == "A").ToList();
+            model.yojna_List = db.project_new
+                .Where(x => x.active_status == "A" || x.active_status == "R")
+                .OrderBy(x => x.Master_no).ToList();
+        }
+
         public ActionResult cp_other_sra3c3d_addedit(long? id)
         {
             if (Session["UserID"] == null)
@@ -968,6 +989,7 @@ namespace SRACMSApplication.Controllers
             else
             {
                 other_order_3c_3dModel model = new Models.other_order_3c_3dModel();
+                ViewBag.Message = TempData["Sra3c3dSaved"];
                 other_order_3c_3d obj = new other_order_3c_3d();
                 List<SelectListItem> lst1 = new List<SelectListItem>();
                 List<SelectListItem> lst2 = new List<SelectListItem>();
@@ -1040,21 +1062,26 @@ namespace SRACMSApplication.Controllers
             {
                 try
                 {
+                    PopulateSra3c3dFormLists(model);
+                    DateTime projectDate;
+                    if (!DateTime.TryParseExact(model.project_date_new1, "dd-MM-yyyy",
+                        CultureInfo.InvariantCulture, DateTimeStyles.None, out projectDate))
+                        ModelState.AddModelError("project_date_new1", "Enter a date in dd-MM-yyyy format.");
+                    if ((model.order_type != "C" && model.order_type != "D") ||
+                        (model.notice_type != "A" && model.notice_type != "F"))
+                        ModelState.AddModelError("", "Select an order type and notice type.");
+                    if (!ModelState.IsValid)
+                        return View(model);
+
                     string filename = "";
                     string extension = "";
 
-                    if (postedFile != null)
+                    if (postedFile != null && postedFile.ContentLength > 0)
                     {
                         filename = System.IO.Path.GetFileNameWithoutExtension(postedFile.FileName);
-                        string[] slipttext = filename.Split('.');
-                        if (slipttext.Count() > 1)
-                        {
-                            ViewBag.fileExtensionMessage = "Invalid file!";
-                            return View(model);
-                        }
                         extension = System.IO.Path.GetExtension(postedFile.FileName);
                         filename = filename + DateTime.Now.ToString("yymmssfff") + extension;
-                        if (extension != ".pdf")
+                        if (!string.Equals(extension, ".pdf", StringComparison.OrdinalIgnoreCase))
                         {
                             ViewBag.fileExtensionMessage = "Please select pdf file";
                             return View(model);
@@ -1126,9 +1153,7 @@ namespace SRACMSApplication.Controllers
                     obj.notice_type = model.notice_type;
                     obj.project_name = model.project_name;
                     obj.project_name_eng = model.project_name_eng;
-                    DateTime dateTime = new DateTime();
-                    dateTime = Convert.ToDateTime(DateTime.ParseExact(model.project_date_new1.ToString(), "dd-MM-yyyy", CultureInfo.InvariantCulture));
-                    obj.project_date = dateTime;
+                    obj.project_date = projectDate;
 
                     if (filename != "")
                     {
@@ -1153,7 +1178,8 @@ namespace SRACMSApplication.Controllers
                             obj.doc_location = "~/Content/Documents/SRA3C3D/3D/Final/";
                             filename = System.IO.Path.Combine(Server.MapPath("~/Content/Documents/SRA3C3D/3D/Final"), obj.doc_name);
                         }
-                        postedFile.SaveAs(filename); //Save file at particular location
+                        Directory.CreateDirectory(Path.GetDirectoryName(filename));
+                        postedFile.SaveAs(filename);
                     }
                     obj.active_status = "A";
                     obj.ca_dept = model.ca_dept;
@@ -1166,45 +1192,13 @@ namespace SRACMSApplication.Controllers
                     else
                         db.Entry(obj).State = System.Data.Entity.EntityState.Modified;
                     db.SaveChanges();
-                    ViewBag.Message = "Record Submitted Successfully!";
-                    List<SelectListItem> lst1 = new List<SelectListItem>();
-                    List<SelectListItem> lst2 = new List<SelectListItem>();
-                    lst1.Add(new SelectListItem
-                    {
-                        Text = "३क",
-                        Value = "C"
-                    });
-                    lst1.Add(new SelectListItem
-                    {
-                        Text = "३ड",
-                        Value = "D"
-                    });
-                    model.order_typeList = lst1;
-                    lst2.Add(new SelectListItem
-                    {
-                        Text = "पूर्व सूचना",
-                        Value = "A"
-                    });
-                    lst2.Add(new SelectListItem
-                    {
-                        Text = "अंतिम सूचना",
-                        Value = "F"
-                    });
-                    model.notice_type_List = lst2;
-
-                    //सक्षम list
-                    var lst_bank = db.sys_config.ToList<sys_config>().Where(a => a.sys_type == "ca_dept" && a.active_status == "A");
-                    model.sys_configList = lst_bank.ToList();
-
-                    //योजना list
-                    var lst_yojna = db.project_new.ToList<project_new>().Where(a => a.active_status == "A" || a.active_status == "R").OrderBy(a => a.Master_no);
-                    model.yojna_List = lst_yojna.ToList();
-
-                    return View(model);
+                    TempData["Sra3c3dSaved"] = "Record submitted successfully.";
+                    return RedirectToAction("cp_other_sra3c3d_addedit", new { id = obj.id });
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    ViewBag.Message = "Something went wrong";
+                    System.Diagnostics.Trace.TraceError("3C/3D submission failed: {0}", ex);
+                    ModelState.AddModelError("", "The record could not be saved. Check the document folder and database, then try again.");
                     return View(model);
                 }
             }
