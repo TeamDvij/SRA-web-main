@@ -23,13 +23,17 @@
     #targetSection .dataTables_wrapper .paginate_button {
         font-size: 18px !important;
     }
+
+    #targetSection h3.sra-niyamavali-title {
+        font-size: 1.6rem !important;
+    }
 </style>
 
 
 <div class="sramain" id="targetSection">
     <div class="row">
         <div class="col-md-12">
-            <h3 class="fs-5" style="background-color: antiquewhite; padding:10px;">
+            <h3 class="fs-5 sra-niyamavali-title" style="background-color: antiquewhite; padding:10px; text-align:center;">
                 @(Session["Lang"].ToString() == "mr" ? "झो.पु.प्रा.नियमावली" : "SRA Rules")
             </h3>
         </div>

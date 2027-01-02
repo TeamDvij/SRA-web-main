@@ -77,32 +77,18 @@
                     </svg>
                 </a>
             </div>
-            <i class="fas fa-phone text-primary"></i>
-
-            <span>
-                दूरध्वनी:
-                @Session["officeContactNumber"]
-
-            </span>
-            <i class="fas fa-envelope topnav-contact-icon" aria-hidden="true"></i>
-            <span class="topnav-email">@Session["eMail"]</span>
         </div>
 
         <div class="topnav-tools d-flex align-items-center flex-grow-1 flex-md-grow-0 justify-content-center mt-2 mt-md-0">
             <span class="topnav-department">@(Session["Lang"].ToString() == "mr" ? "गृहनिर्माण विभाग, महाराष्ट्र शासन" : "Housing Department, Government of Maharashtra")</span>
             <button type="button" id="openSearch" class="sra-search-overlay-trigger" aria-hidden="true" tabindex="-1"></button>
-            <a href="@Url.Content("~/Mr")"
-               aria-label="@(Session["Lang"].ToString() == "mr" ? "मुख्य पृष्ठ" : "Home")"
-               title="@(Session["Lang"].ToString() == "mr" ? "मुख्य पृष्ठ" : "Home")"
-               class="topnav-home-link">
-                <i class="fas fa-house" aria-hidden="true"></i>
-            </a>
             <button type="button"
                     id="accessibilityBtn"
-                    class="sra-accessibility-trigger"
+                    class="topnav-home-link"
                     aria-label="Accessibility options"
-                    aria-expanded="false">
-                Accessibility options
+                    aria-expanded="false"
+                    title="Accessibility options">
+                <i class="fas fa-universal-access" aria-hidden="true"></i>
             </button>
         </div>
     </div>
@@ -193,7 +179,6 @@
             </div>
             <div class="brand-name @(Session["Lang"].ToString() == "mr" ? "" : "brand-name-english")">
                 <h4 class="fs-3" style="color: #143e6b; font-weight: bold;">@(Session["titleLine1"] ?? "झोपडपट्टी पुनर्वसन प्राधिकरण, पुणे")</h4>
-                <h6 style="color: #155486;">(गृहनिर्माण विभाग, महाराष्ट्र शासन)</h6>
             </div>
                 <nav class="navbar" id="myTopnav" style="justify-content: center; height: 45px; font-size:medium">
                     <button type="button" class="sra-menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
@@ -333,13 +318,6 @@
         })();
     </script>
 
-    <div class="sra-home-ribbon" aria-label="महत्त्वाचा संदेश">
-        <marquee class="marqueText" id="myMarquee" direction="left" scrollamount="7" behavior="scroll" loop="infinite">
-            <b>@(Session["middleLine"] ?? "झो.पू.प्रा. पुणेचा एकच ध्यास... अल्पायुषी प्राधिकरण, आणि पुनर्विकास चिरंतर.")</b>
-        </marquee>
-    </div>
-
-    @*  <%--Marquee Tag ends here--%>*@
     <!-- =========================================================
      MAIN HOME / HERO AREA
      ========================================================= -->
@@ -1620,10 +1598,18 @@
         }
     }
 
+    .header-container .brand-name h4 {
+        font-size: 20px !important;
+    }
+
     @@media (max-width: 780px) {
         .header-container .brand-name h4,
         .header-container .brand-name h6 {
             text-align: left !important;
+        }
+
+        .header-container .brand-name h4 {
+            font-size: 16px !important;
         }
 
         .header-container {
@@ -3029,15 +3015,15 @@
 <script>
     var marquee = document.getElementById("myMarquee");
 
-    // Stop scrolling when mouse hovers over the marquee
-    marquee.addEventListener("mouseover", function () {
-        marquee.stop();
-    });
+    if (marquee) {
+        marquee.addEventListener("mouseover", function () {
+            marquee.stop();
+        });
 
-    // Start scrolling again when mouse leaves the marquee
-    marquee.addEventListener("mouseout", function () {
-        marquee.start();
-    });
+        marquee.addEventListener("mouseout", function () {
+            marquee.start();
+        });
+    }
 </script>
 
 <script>
