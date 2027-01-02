@@ -8,6 +8,104 @@
 <!-- Bootstrap JS (Required for Carousel) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+<div class="home-static-notice" role="note" aria-label="महत्त्वाची सूचना">
+    <i class="fas fa-bullhorn" aria-hidden="true"></i>
+    <span class="home-static-notice-label">महत्त्वाची सूचना</span>
+    <div class="home-static-notice-text" role="marquee" aria-label="घोरपडे पेठ, लोहियानगर येथील फा. प्लॉट. क्र. १६० वरीले करारनामे करणेस प्रलेबित झोपडीधारकांकरीता सूचना.">
+        <div class="home-static-notice-track">
+            <!-- <span>घोरपडे पेठ, लोहियानगर येथील फा. प्लॉट. क्र. १६० वरीले करारनामे करणेस प्रलेबित झोपडीधारकांकरीता सूचना.</span> -->
+            <span aria-hidden="true">घोरपडे पेठ, लोहियानगर येथील फा. प्लॉट. क्र. १६० वरीले करारनामे करणेस प्रलेबित झोपडीधारकांकरीता सूचना.</span>
+        </div>
+    </div>
+    <button type="button" class="home-static-notice-link" disabled title="PDF जोडल्यानंतर उपलब्ध होईल">
+        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+        जाहीर प्रकटन
+        <i class="fas fa-sun" aria-hidden="true"></i>
+    </button>
+</div>
+<style>
+    .home-static-notice {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        margin: 8px 14px;
+        padding: 5px 12px;
+        border: 2px solid #ff6258;
+        border-radius: 12px;
+        background: #fff0ef;
+        color: #b90000;
+    }
+    .home-static-notice > .fa-bullhorn {
+        padding-right: 12px;
+        border-right: 1px solid #ff6258;
+        font-size: 16px;
+    }
+    .home-static-notice-label,
+    .home-static-notice-link {
+        flex: 0 0 auto;
+        padding: 5px 12px;
+        border: 0;
+        border-radius: 20px;
+        background: #c90000;
+        color: #fff;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .home-static-notice-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        color: #21456d;
+        font-weight: 700;
+    }
+    .home-static-notice-track {
+        display: flex;
+        width: max-content;
+        animation: home-static-notice-scroll 8s linear infinite;
+    }
+    .home-static-notice-track span {
+        flex: 0 0 auto;
+        padding-right: 48px;
+        white-space: nowrap;
+    }
+    .home-static-notice:hover .home-static-notice-track,
+    .home-static-notice:focus-within .home-static-notice-track {
+        animation-play-state: paused;
+    }
+    .home-static-notice-link {
+        opacity: 1;
+        cursor: not-allowed;
+    }
+    .home-static-notice-link .fa-sun {
+        margin-left: 6px;
+        color: #ffca28;
+    }
+    @@keyframes home-static-notice-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+    @@media (prefers-reduced-motion: reduce) {
+        .home-static-notice-track { animation: none; }
+        .home-static-notice-text { overflow-x: auto; }
+    }
+    @@media (max-width: 600px) {
+        .home-static-notice {
+            gap: 6px;
+            margin: 6px;
+            padding: 5px;
+        }
+        .home-static-notice-label,
+        .home-static-notice-link {
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+        .home-static-notice-text {
+            font-size: 12px;
+        }
+    }
+</style>
+
 <div class="container-fluid-slide-minister home-landing-hero" id="targetSection">
     <!-- Carousel Section -->
     <div class="row justify-content-center home-carousel-row">
@@ -32,6 +130,12 @@
 
             </div>
         </div>
+    </div>
+
+    <div class="sra-home-ribbon" aria-label="महत्त्वाचा संदेश">
+        <marquee class="marqueText" id="myMarquee" direction="left" scrollamount="7" behavior="scroll" loop="infinite">
+            <b>@(Session["middleLine"] ?? "झो.पू.प्रा. पुणेचा एकच ध्यास... अल्पायुषी प्राधिकरण, आणि पुनर्विकास चिरंतर.")</b>
+        </marquee>
     </div>
 
     <section class="home-utility-bar" aria-label="@(Session["Lang"].ToString() == "mr" ? "\u0924\u094D\u0935\u0930\u093F\u0924 \u0938\u0947\u0935\u093E" : "Quick services")">
